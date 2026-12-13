@@ -1,6 +1,5 @@
 (() => {
   const root=document.getElementById('engineering');
-  if(!root)return;
   const ids=['job-scout','claire-v2','auratone'];
   const data={
     "de":[
@@ -106,13 +105,22 @@
     },
     {"name":"Claire V2","index":"02 / REALTIME VOICE","title":"Reasoning through streaming to speech output.","summary":"A LiveKit-based voice agent with stream filtering and state-dependent prosody. The focus is integration boundaries and behavior across chunk boundaries.","tags":["Python","LiveKit","Streaming","Prosody"],"note":"Claire V2 · V2.5 is a separate variant","limit":"This code review concerns claire-v2. The existing V2.5 showcase card describes a separate variant. Provider configuration and end-to-end voice behavior still require verification.","steps":[["AgentSession","Implemented — not tested","The agent integrates LiveKit Agent and AgentSession with persona and memory modules. This establishes integration code, not a successful voice session."],["ThinkTagFilter","Implemented — not tested","The filter handles think blocks across multiple chunks before speech output, addressing a concrete streaming edge case."],["Prosody","Implemented — not tested","Numeric energy is mapped to speech rate and volume. Boundaries and the effect on actual speech output require separate tests."],["Provider boundaries","Verification pending","Comments about local versus cloud STT/TTS and Silero are inconsistent. Executed provider branches and configuration must be reconciled."]],"evidence":"Code Review v0.2 · C1–C3 · 27 October 2026. The architecture README is documentation evidence, not runtime verification.","next":"Chunk-split unit tests and prosody-boundary tests, followed by an isolated voice test.","publicLink":["Public architecture","https://github.com/KKEEY92/Claire-V2-Architecture"]},{"name":"AuraTone","index":"03 / LOCAL AUDIO ENGINEERING","title":"Audio processing across process boundaries.","summary":"Rust/Tauri orchestrates a local DSP sidecar and an asynchronous audio pipeline. The case study explains process control, the protocol and hash-based deduplication.","tags":["Rust","Tauri","Python DSP","SHA-256","Async worker"],"note":"Implemented · end-to-end verification pending","limit":"The review did not verify GPU acceleration or safe child-process cleanup. No measured audio benchmark is implied by this architecture explanation.","steps":[["Fingerprint","Implemented — not tested","The pipeline computes a SHA-256 file fingerprint and queries the database for hash-based deduplication."],["Async worker","Implemented — not tested","An asynchronous worker and pipeline stages model processing steps and connect DSP analysis."],["DSP sidecar","Implemented — not tested","The supervisor launches Python in debug builds and a sidecar in non-debug builds. Its interface provides analyze, master and tag operations."],["JSON & timeout","Verification pending","Code handles stdout/stderr, JSON responses, exit errors and timeouts. A future timeout alone does not establish safe kill/wait of the child process."]],"evidence":"Code Review v0.2 · A1–A3 · 27 October 2026. The supervisor and pipeline are code evidence; GPU performance was not measured.","next":"Dummy audio, malformed JSON lines, large stderr output, timeout cleanup and parallel jobs.","publicLink":["Public architecture","https://github.com/KKEEY92/AuraTone-Architecture"]}]
   };
+  const updates=window.KK_ENGINEERING;
+  for (const entry of updates?.cases ?? []) {
+    if(ids.includes(entry.id) || !entry.de || !entry.en) continue;
+    ids.push(entry.id);
+    for(const l of ['de','en']) data[l].push(entry[l]);
+  }
+  window.KK_PUBLIC_CASES={ids,data};
+  if(!root)return;
+  const portfolio=root.dataset.portfolio || 'https://kkeey.dev/';
   const ui={
-    de:{label:'Engineering / Deep Dive',title:'Systeme verstehen. Entscheidungen nachvollziehen.',intro:'Drei Projekte. Konkrete technische Entscheidungen. Erkunde Architektur, Codebelege und offene Prüfungen.',choose:'Case Study auswählen',architecture:'Architekturschritte',evidence:'Prüfnachweise',next:'Nächster technischer Nachweis',footer:'Code-Review v0.2 · 27.10.2026 · Teststatus je Projekt',teaserTitle:'Engineering aus der Praxis',teaserIntro:'Validierung, Streaming und Prozesssteuerung – drei technische Einblicke mit klaren Evidenzgrenzen.',open:'Case Study erkunden →',pending:'Technische Referenzen auf Anfrage.',fallback:'Diese Case Studies stehen auf Deutsch und Englisch zur Verfügung.'},
-    en:{label:'Engineering / Deep dive',title:'Understand systems. Follow the decisions.',intro:'Three projects. Concrete technical decisions. Explore architecture, source-code evidence and verification still pending.',choose:'Choose a case study',architecture:'Architecture steps',evidence:'Verification evidence',next:'Next technical evidence',footer:'Code Review v0.2 · 27 Oct 2026 · Test status by project',teaserTitle:'Engineering in practice',teaserIntro:'Validation, streaming and process control — three technical perspectives with explicit evidence boundaries.',open:'Explore case study →',pending:'Technical references available on request.',fallback:'These case studies are available in German and English.'}
+    de:{label:'Engineering / Deep Dive',title:'Systeme verstehen. Entscheidungen nachvollziehen.',intro:ids.length+' Projekte. Konkrete technische Entscheidungen. Erkunde Architektur, Codebelege und offene Prüfungen.',choose:'Case Study auswählen',architecture:'Architekturschritte',evidence:'Prüfnachweise',next:'Nächster technischer Nachweis',footer:'Code-Review v0.2 · 27.10.2026 · Teststatus je Projekt',teaserTitle:'Engineering aus der Praxis',teaserIntro:'Wie ich Zugriffe prüfe, Dienste überwache und technische Entscheidungen dokumentiere.',open:'Case Study erkunden →',pending:'Technische Referenzen auf Anfrage.',fallback:'Diese Case Studies stehen auf Deutsch und Englisch zur Verfügung.'},
+    en:{label:'Engineering / Deep dive',title:'Understand systems. Follow the decisions.',intro:ids.length+' projects. Concrete technical decisions. Explore architecture, source-code evidence and verification still pending.',choose:'Choose a case study',architecture:'Architecture steps',evidence:'Verification evidence',next:'Next technical evidence',footer:'Code Review v0.2 · 27 Oct 2026 · Test status by project',teaserTitle:'Engineering in practice',teaserIntro:'How I check access, monitor services and document engineering decisions.',open:'Explore case study →',pending:'Technical references available on request.',fallback:'These case studies are available in German and English.'}
   };
   const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let selected=0;
-  const steps=[0,0,0];
+  const steps=ids.map(()=>0);
   const language=()=>document.documentElement.lang==='de'?'de':'en';
   function selectFromHash(){const i=ids.findIndex(id=>location.hash===`#engineering-${id}`);if(i>=0)selected=i;}
   function sync(){
@@ -131,23 +139,54 @@
     const langNote=['de','en'].includes(document.documentElement.lang)?'':`<p class="case-footer">${escape(t.fallback)}</p>`;
     let html=`<div class="container"><p class="section-label">${escape(t.label)}</p><h2 class="section-title" id="engineering-title">${escape(compact?t.teaserTitle:t.title)}</h2><p class="section-sub">${escape(compact?t.teaserIntro:t.intro)}</p>${langNote}`;
     if(compact){
-      html+=`<div class="engineering-teasers">${cases.map((c,i)=>`<article class="glass-card engineering-teaser"><p class="case-index">${escape(c.index)}</p><h3>${escape(c.teaserTitle ?? c.name)}</h3><p>${escape(c.summary)}</p><p class="case-status">${escape(c.note)}</p>${c.teaserTags?`<div class="case-tags">${c.teaserTags.map(s=>`<span>${escape(s)}</span>`).join('')}</div>`:''}<a href="https://kkeey.dev/#engineering-${ids[i]}">${escape(t.open)}</a></article>`).join('')}</div>`;
+      html+=`<div class="engineering-teasers">${cases.map((c,i)=>`<article class="glass-card engineering-teaser" id="engineering-${ids[i]}"><p class="case-index">${escape(c.index)}</p><h3>${escape(c.teaserTitle ?? c.name)}</h3><p>${escape(c.summary)}</p><p class="case-status">${escape(c.note)}</p>${c.teaserTags?`<div class="case-tags">${c.teaserTags.map(s=>`<span>${escape(s)}</span>`).join('')}</div>`:''}<a href="${escape(portfolio)}#engineering-${ids[i]}">${escape(t.open)}</a></article>`).join('')}</div>`;
     }else{
       html+=`<div class="case-tabs" role="group" aria-label="${escape(t.choose)}">${cases.map((c,i)=>`<button type="button" data-case-select="${i}" aria-controls="engineering-${ids[i]}" aria-pressed="${i===selected}">${String(i+1).padStart(2,'0')} / ${escape(c.name)}</button>`).join('')}</div>`;
-      html+=cases.map((c,i)=>`<article class="glass-card case-panel" id="engineering-${ids[i]}" data-case-panel="${i}" aria-labelledby="engineering-heading-${ids[i]}"><div class="case-top"><div><p class="case-index">${escape(c.index)}</p><h3 id="engineering-heading-${ids[i]}">${escape(c.title)}</h3><p>${escape(c.summary)}</p><div class="case-tags">${c.tags.map(s=>`<span>${escape(s)}</span>`).join('')}</div></div><aside class="case-note"><strong>${escape(c.note)}</strong><p>${escape(c.limit)}</p></aside></div><p class="arch-label">${escape(t.architecture)}</p><div class="arch-flow">${c.steps.map((s,j)=>`<details><summary data-step="${j}" data-case="${i}"><span>${String(j+1).padStart(2,'0')} / ${escape(s[1])}</span>${escape(s[0])}</summary><p class="arch-native">${escape(s[2])}</p></details>`).join('')}</div><div class="arch-detail" aria-live="polite"><h4 data-detail-title></h4><p data-detail-text></p></div><div class="case-evidence"><div><h4>${escape(t.evidence)}</h4><p>${escape(c.evidence)}</p>${c.publicLink?`<p><a href="${escape(c.publicLink[1])}" target="_blank" rel="noopener">${escape(c.publicLink[0])} →</a></p>`:`<p>${escape(t.pending)}</p>`}</div><div><h4>${escape(t.next)}</h4><p>${escape(c.next)}</p></div></div><p class="case-footer">${escape(t.footer)}</p></article>`).join('');
+      html+=cases.map((c,i)=>`<article class="glass-card case-panel" id="engineering-${ids[i]}" data-case-panel="${i}" aria-labelledby="engineering-heading-${ids[i]}"><div class="case-top"><div><p class="case-index">${escape(c.index)}</p><h3 id="engineering-heading-${ids[i]}">${escape(c.title)}</h3><p>${escape(c.summary)}</p><div class="case-tags">${c.tags.map(s=>`<span>${escape(s)}</span>`).join('')}</div></div><aside class="case-note"><strong>${escape(c.note)}</strong><p>${escape(c.limit)}</p></aside></div><p class="arch-label">${escape(t.architecture)}</p><div class="arch-flow">${c.steps.map((s,j)=>`<details><summary data-step="${j}" data-case="${i}"><span>${String(j+1).padStart(2,'0')} / ${escape(s[1])}</span>${escape(s[0])}</summary><p class="arch-native">${escape(s[2])}</p></details>`).join('')}</div><div class="arch-detail" aria-live="polite"><h4 data-detail-title></h4><p data-detail-text></p></div><div class="case-evidence"><div><h4>${escape(t.evidence)}</h4><p>${escape(c.evidence)}</p>${c.publicLink?`<p><a href="${escape(c.publicLink[1])}" target="_blank" rel="noopener">${escape(c.publicLink[0])} →</a></p>`:`<p>${escape(t.pending)}</p>`}</div><div><h4>${escape(t.next)}</h4><p>${escape(c.next)}</p></div></div><p class="case-footer">${escape(i<3?t.footer:(l==='de'?'Architektur · 13.12.2026 · Prüfstand je Projekt':'Architecture · 13 Dec 2026 · Evidence by project'))}</p></article>`).join('');
+    }
+    if(compact && updates){
+      html+='<p class="engineering-entry"><a class="project-link" href="'+escape(portfolio)+'developer-pass.html#evidence">Developer Pass · Public Engineering Evidence →</a></p>';
     }
     root.innerHTML=html+'</div>';
     root.dataset.enhanced='true';
-    if(!compact)sync();
+    if(!compact) sync();
+    else {
+      const current=window.KKIT_DATA?.side?.items?.find(p=>p.id==='context-bridge-core')?.status?.latestTag;
+      if(updates?.bridge && /^v?\d+\.\d+(?:\.\d+)?$/.test(current)){
+        const tag=document.createElement('a');
+        tag.href=updates.bridge.url+'/tree/'+current;
+        tag.textContent='Context Bridge · Git '+current+' ↗';
+        tag.style.marginInlineStart='1em';
+        root.querySelector('.engineering-entry')?.append(tag);
+      }
+    }
+  }
+  function followCase(){
+    if(root.dataset.variant==='compact'){
+      const id=location.hash.slice(1);
+      if(ids.some(key=>id==='engineering-'+key)) document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'});
+      return;
+    }
+    selectFromHash();
+    sync();
+    if(ids.some(id=>location.hash==='#engineering-'+id)) {
+      requestAnimationFrame(()=>root.scrollIntoView({block:'start',behavior:'instant'}));
+    }
   }
   root.addEventListener('click',e=>{
     const choose=e.target.closest('[data-case-select]');
-    if(choose){selected=Number(choose.dataset.caseSelect);sync();return;}
+    if(choose){
+      selected=Number(choose.dataset.caseSelect);
+      sync();
+      history.replaceState(null,'','#engineering-'+ids[selected]);
+      return;
+    }
     const step=e.target.closest('summary[data-step]');
     if(step){e.preventDefault();steps[Number(step.dataset.case)]=Number(step.dataset.step);sync();}
   });
   selectFromHash();render();
   let lastLanguage=document.documentElement.lang;
   new MutationObserver(()=>{if(document.documentElement.lang!==lastLanguage){lastLanguage=document.documentElement.lang;render();}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  window.addEventListener('hashchange',()=>{selectFromHash();if(root.dataset.variant!=='compact')sync();});
+  window.addEventListener('hashchange',followCase);
+  window.addEventListener('load',followCase,{once:true});
 })();

@@ -1,0 +1,23 @@
+.pass-page .hero-name span{color:var(--accent-1);-webkit-text-fill-color:var(--accent-1)}
+.pass-page .hero-content .section-label{margin-bottom:20px}
+.pass-page .pass-copy{max-width:34ch;color:var(--kk-text-dim);font-size:clamp(17px,1.7vw,23px);line-height:1.55;margin:26px 0}
+.pass-credit{margin-top:24px;color:var(--kk-text-dim);font:12px 'JetBrains Mono',monospace}
+.pass-page :is(.case-panel,.engineering-teaser){overflow-wrap:anywhere}
+.pass-page .case-top h3{margin-top:12px}
+.pass-record{margin-top:40px}
+#pass-metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:32px 0;border-block:1px solid var(--kk-border);gap:24px;padding:26px 0}
+#pass-metrics>div{display:flex;flex-direction:column-reverse;justify-content:end;gap:8px;min-width:0}
+#pass-metrics dt{font-size:14px;color:var(--kk-text-dim)}
+#pass-metrics dd{color:var(--kk-text-bright);margin:0;font:500 clamp(26px,3vw,42px)/1.1 'JetBrains Mono',monospace;letter-spacing:-.06em}
+.pass-links{display:flex;flex-wrap:wrap;gap:16px 30px}
+.pass-links a{font-size:15px;color:var(--accent-2);text-decoration:none;font-weight:600}
+.pass-links a:hover{text-decoration:underline}
+.pass-page #method{padding-bottom:110px}
+.pass-page #method .section-sub{max-width:75ch;line-height:1.8}
+.pass-page #projContainer a{margin-top:auto}
+.pass-page #projContainer .engineering-teaser{display:flex;flex-direction:column}
+.pass-page .hero-content{min-width:0}
+@media(max-width:768px){#pass-metrics{grid-template-columns:repeat(2,1fr)}.pass-page .hero-name{font-size:clamp(48px,13vw,68px);letter-spacing:-2px}.pass-page .pass-credit{font-size:10px}.pass-page .hero-content{padding-top:10px}.pass-page .pass-copy{margin:18px auto}.pass-page .case-tabs button:last-child{grid-column:1/-1}}
+
+@media(max-width:768px){.pass-page .hero-stage{row-gap:100px}.pass-page .hero-ctas .btn-outline{background:var(--kk-card);backdrop-filter:blur(16px)}}
+.pass-page #projects{scroll-margin-top:90px}

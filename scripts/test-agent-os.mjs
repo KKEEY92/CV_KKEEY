@@ -2,7 +2,6 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
 const results=[];
 const page=fs.readFileSync('agent-os.html','utf8');
 const languages=['de','en','fr','uk','pl'];
@@ -55,7 +54,8 @@ function translationsComplete(value,path='content') {
 translationsComplete(data);
 assert.equal(data.departments.length,7);
 assert.equal(data.principles.length,6);
-assert.equal(data.cases.length,3);
+assert.equal(data.cases.length,4);
+assert.equal(data.cases.at(-1).title.de,'Context Bridge Core');
 assert.deepEqual(Array.from(data.departments,d=>d.agents.length),[7,5,4,6,4,6,2]);
 const projectIndex=window.KK_DATA.projects.findIndex(project=>project.id==='kkeey-agent-os');
 assert.ok(projectIndex>0);
@@ -104,13 +104,9 @@ ids.get('motionToggle').click();assert.ok(root.classList.contains('os-motion-pau
 ids.get('hamburger').click();assert.equal(ids.get('hamburger').getAttribute('aria-expanded'),'true');
 const escapeEvent=new Event('keydown');escapeEvent.key='Escape';document.dispatchEvent(escapeEvent);assert.equal(ids.get('hamburger').getAttribute('aria-expanded'),'false');
 results.push('Shared language cycle/persistence, theme and palette controls, motion preference/pause and menu Escape integration pass.');
-const original=execFileSync('git',['show','7657c70:js/data.js']);
-const current=fs.readFileSync('js/data.js');
-assert.ok(current.length>original.length);
-const marker=Buffer.from("    {\n      id: 'claire-v25-native-audio',");
-const before=original.indexOf(marker);const after=current.indexOf(marker);
-assert.ok(before>0&&after>before);
-assert.ok(current.subarray(0,before).equals(original.subarray(0,before)));
-assert.ok(current.subarray(after).equals(original.subarray(before)));
-results.push(`data.js insertion only: ${original.length} -> ${current.length} bytes; original prefix/suffix byte-identical.`);
+const projectIds=Array.from(window.KK_DATA.projects,p=>p.id);
+assert.deepEqual(projectIds.slice(0,8),['it-praxis-johanniter','kkeey-agent-os','claire-v25-native-audio','auratone-ai','ai-virtual-calling','afm-3-chat','architecture-documentation','sortiere-py']);
+assert.deepEqual(projectIds.slice(8),['context-bridge-core','developer-pass','contextnexus','systemzentrale']);
+assert.equal(new Set(projectIds).size,projectIds.length);
+results.push('Original eight particle anchors retain order and four new projects have unique IDs.');
 console.log(JSON.stringify({scope:'Node VM integration with DOM shim; no browser layout assertions',results},null,2));

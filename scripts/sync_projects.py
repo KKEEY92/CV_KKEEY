@@ -38,7 +38,8 @@ from pathlib import Path
 # Machine-readable registry: id -> GitHub "owner/repo". Independent of the
 # visible card name and status label in js/data.js.
 PROJECT_REGISTRY = {
-    'claire-v25-native-audio': 'KKEEY92/claire-v2.5-native-audio',
+    'context-bridge-core': 'KKEEY92/context-bridge-core',
+    'claire-v25-native-audio': 'KKEEY92/claire-v2-native',
     'auratone-ai': 'KKEEY92/AuraTone-AI-by-KKEEy',
     'ai-virtual-calling': 'KKEEY92/AI-Virtual-Calling-and-Write-a-friend',
     'afm-3-chat': 'KKEEY92/afm-chat',
@@ -177,6 +178,8 @@ def update_status_latest_tag(content: str, project_id: str, new_tag: str) -> str
     obj_start, obj_end = find_project_span(content, project_id)
     obj_text = content[obj_start:obj_end]
 
+    if not isinstance(new_tag,str) or not VERSION_RE.fullmatch(new_tag) or len(new_tag)>40:
+        fail('Invalid semantic tag for '+project_id)
     status_match = re.search(r'status:\s*\{', obj_text)
     if not status_match:
         fail(
@@ -278,6 +281,8 @@ def main() -> int:
             print(f"  - {project_id} ({repo}): no tags/releases found — nothing to sync")
             continue
 
+        if not isinstance(new_tag, str) or not VERSION_RE.fullmatch(new_tag) or len(new_tag)>40:
+            fail('Invalid semantic tag for '+project_id)
         if current_tag == new_tag:
             dry_run_report.append({
                 'id': project_id, 'repo': repo, 'previous': current_tag,
@@ -300,7 +305,17 @@ def main() -> int:
         return 0
 
     if content != original_content:
-        DATA_JS_PATH.write_text(content, encoding='utf-8')
+        import tempfile
+        with tempfile.NamedTemporaryFile('w',dir=DATA_JS_PATH.parent,encoding='utf-8',delete=False) as f:
+            f.write(content)
+        pending=Path(f.name)
+        try:
+            pending.chmod(DATA_JS_PATH.stat().st_mode & 0o777)
+            if DATA_JS_PATH.read_text(encoding='utf-8') != original_content:
+                fail('Data changed during sync')
+            pending.replace(DATA_JS_PATH)
+        finally:
+            pending.unlink(missing_ok=True)
         print(f"\n✓ Updated {DATA_JS_PATH}")
     else:
         print("\nData is up to date.")

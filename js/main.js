@@ -291,11 +291,14 @@ function statusTagText(status) {
 
 function renderProjects() {
   const c = document.getElementById('projContainer');
-  if (!c) return;
+  if (!c || c.hasAttribute('data-pass-grid')) return;
   c.innerHTML = D.projects.map(p => {
     const rgb = p.colorRgb;
     const col = p.color;
     const tagText = p.tag || statusTagText(p.status);
+    const tag = p.status?.latestTag;
+    const tagLink = p.id === 'context-bridge-core' && /^v?\d+\.\d+(?:\.\d+)?$/.test(tag)
+      ? '<a class="project-link" href="https://github.com/KKEEY92/context-bridge-core/tree/'+tag+'">Git · '+tag+' ↗</a>' : '';
     const noteEl = p.note
       ? `<p class="project-note">${t(p.note)}</p>`
       : '';
@@ -322,6 +325,7 @@ function renderProjects() {
       </div>
       ${noteEl}
       ${linksEl}
+      ${tagLink}
     </div>`;
   }).join('');
 }
@@ -339,8 +343,8 @@ function renderCertifications() {
     return `
     <a href="${cert.link}" target="_blank" rel="noopener" class="glass-card cert-card reveal" style="background:linear-gradient(135deg,rgba(${rgb},0.04) 0%,var(--kk-card));box-shadow:inset 0 1px 0 var(--kk-inset),0 8px 32px var(--kk-shadow)">
       <div class="project-header">
-        <h3 class="project-name">${cert.name}</h3>
-        <span class="project-tag" style="border:1px solid rgba(${rgb},0.45);color:${col};background:rgba(${rgb},0.07)">${cert.tag}</span>
+        <h3 class="project-name">${t(cert.name)}</h3>
+        <span class="project-tag" style="border:1px solid rgba(${rgb},0.45);color:${col};background:rgba(${rgb},0.07)">${t(cert.tag)}</span>
       </div>
       <p class="project-sub">${t(cert.sub)}</p>
       <p class="project-desc">${t(cert.desc)}</p>

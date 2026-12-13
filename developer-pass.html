@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KKEEY Developer Pass 3.0 · Kevin Kuck</title>
+  <meta name="description" content="Projekte von Kevin Kuck mit technischen Fallstudien, Releases und öffentlichen Prüfnachweisen.">
+  <link rel="canonical" href="https://kkeey.dev/developer-pass.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070f'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='28' font-weight='700' fill='%237c6af7' text-anchor='middle'%3EKK%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="KKEEY Developer Pass 3.0 · Kevin Kuck">
+  <meta property="og:description" content="Projekte von Kevin Kuck mit technischen Fallstudien, Releases und öffentlichen Prüfnachweisen.">
+  <meta property="og:image" content="https://kkeey.dev/assets/og-image.jpg">
+  <meta property="og:url" content="https://kkeey.dev/developer-pass.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css?v=20261027-rc2">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kevin Kuck",
+    "jobTitle": "IT-Administrator · Systems Engineer · AI Agent Architekt",
+    "url": "https://kkeey.dev/developer-pass.html",
+    "email": "hello@kkeey.dev",
+    "address": { "@type": "PostalAddress", "addressLocality": "Butzbach", "addressCountry": "DE" },
+    "sameAs": ["https://github.com/KKEEY92", "https://www.linkedin.com/in/kevin-kuck-it/", "https://www.freelancermap.de/profil/kevin-kuck"]
+  }
+  </script>
+<link rel="stylesheet" href="css/engineering-cases.css?v=20261213">
+<link rel="stylesheet" href="css/developer-pass.css?v=20261213">
+</head>
+<body class="pass-page">
+<a class="skip-link" href="#main">Zum Inhalt / Skip to content</a>
+<canvas id="kk-bg" aria-hidden="true"></canvas>
+<div class="scanlines"></div>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html"><img src="assets/kkeey-logo.jpg" class="nav-logo-img" alt="KKEEY Logo"></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#about">Über mich</a></li>
+      <li><a href="index.html#projects">Projekte</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#certifications">Zertifikate</a></li>
+      <li><a href="index.html#career">Karriere</a></li>
+      <li><a href="index.html#contact">Kontakt</a></li>
+    </ul>
+    <div class="nav-controls">
+      <div class="available-badge"><span class="available-dot"></span><span id="availableText">Verfügbar ab sofort</span></div>
+      <button class="nav-btn nav-btn-icon" id="darkToggle" aria-label="Theme"></button>
+      <button class="nav-btn nav-btn-color" id="colorToggle" aria-label="Farbthema wechseln"><span class="nav-color-indicator"></span></button>
+      <button class="nav-btn nav-btn-icon" id="motionToggle" aria-label="Animation pausieren / Pause animation" aria-pressed="false">Ⅱ</button>
+      <button class="nav-btn" id="langToggle" aria-label="Sprache wechseln">DE</button>
+      <button class="hamburger" id="hamburger" aria-label="Menü" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</nav>
+<div id="signal-scope">
+<div class="signal-layer" aria-hidden="true"><canvas class="signal-canvas"></canvas></div>
+<main id="main">
+<section class="hero" id="hero" aria-labelledby="hero-name">
+  <div class="hero-stage">
+    <div class="hero-content">
+      <p class="section-label">KKEEY / Engineering · 2026</p>
+      <h1 class="hero-name" id="hero-name">Developer<br>Pass <span>3.0</span></h1>
+      <p class="pass-copy" data-pass="intro">Wie ich Systeme entwickle, Entscheidungen prüfe und Ergebnisse belege.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#evidence" data-pass="proof">Nachweise ansehen ↓</a>
+        <a class="btn-outline" href="#cases" data-pass="studies">Fallstudien</a>
+      </div>
+      <p class="pass-credit">Kevin Kuck &nbsp; / &nbsp; 13.12.2026 &nbsp; / &nbsp; Preview</p>
+    </div>
+  <div class="signal-field" id="signal-field" aria-hidden="true" data-render="fallback">
+    <div class="signal-poster"></div>
+    <div class="signal-caption"><span>01 / AGENT CORE</span><span id="signal-telemetry">STATE: INITIALIZING</span></div>
+  </div>
+  </div>
+</section>
+<section class="engineering" id="evidence" aria-labelledby="evidence-heading"><div class="container">
+  <p class="section-label">01 / Open Source</p>
+  <h2 class="section-title" id="evidence-heading">Public Engineering Evidence</h2>
+  <article class="glass-card case-panel pass-record">
+    <div class="case-top"><div>
+      <p class="case-index" id="release-stamp"></p>
+      <h3>Context Bridge Core</h3>
+      <p data-pass="scope"></p>
+    </div>
+    <aside class="case-note"><strong data-pass="role"></strong><p data-pass="author"></p></aside></div>
+    <dl id="pass-metrics"></dl>
+    <div class="pass-links" id="public-links"></div>
+  </article>
+</div></section>
+<section id="cases" class="engineering" aria-labelledby="case-heading"><div class="container" id="projects">
+  <p class="section-label">02 / Engineering</p>
+  <h2 class="section-title" id="case-heading" data-pass="studies">Fallstudien</h2>
+  <div class="case-tabs" role="group" id="case-filter" aria-labelledby="case-heading"></div>
+  <div class="engineering-teasers" id="projContainer" data-pass-grid></div>
+</div></section>
+<section id="method" aria-labelledby="method-heading"><div class="container">
+  <p class="section-label">03 / Developer Pass</p>
+  <h2 class="section-title" id="method-heading" data-pass="method"></h2>
+  <p class="section-sub" data-pass="source"></p>
+  <div class="pass-links"><a class="project-link" href="agent-os.html">KKEEY Agent OS →</a><a class="project-link" href="index.html#projects" data-pass="back"></a></div>
+</div></section>
+</main>
+<footer class="footer">
+  <p>&copy; 2026 Kevin Kuck · kkeey.dev</p>
+  <p class="footer-legal"><a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutzerklärung</a> | <a href="agb.html">AGB</a></p>
+  <p class="footer-cross"><a href="https://it.kkeey.dev/" id="footerCross">IT-Profil ansehen: Systemadministration · IAM →</a></p>
+</footer>
+</div>
+<script src="js/data.js?v=20261213"></script>
+<script src="js/motion.js?v=20261027-rc1"></script>
+<script src="js/main.js?v=20261213"></script>
+<script type="module" src="js/particle-hero.js?v=20261027-rc2"></script>
+<script src="js/engineering-updates.js?v=20261213" defer></script>
+<script src="js/engineering-cases.js?v=20261213" defer></script>
+<script src="js/developer-pass.js?v=20261213" defer></script>
+</body>
+</html>

@@ -125,18 +125,14 @@ window.KK_DATA = {
         pl: 'Systemy AI & Automatyzacja',
       },
       sub: {
-        de: 'From Scratch · GitHub Actions · Cloud Run',
-        en: 'From Scratch · GitHub Actions · Cloud Run',
-        fr: 'From Scratch · GitHub Actions · Cloud Run',
-        uk: 'From Scratch · GitHub Actions · Cloud Run',
-        pl: 'From Scratch · GitHub Actions · Cloud Run',
+        de: 'MCP · GitHub Actions · Cloud Run',
+        en: 'MCP · GitHub Actions · Cloud Run',
+        fr: 'MCP · GitHub Actions · Cloud Run',
+        uk: 'MCP · GitHub Actions · Cloud Run',
+        pl: 'MCP · GitHub Actions · Cloud Run',
       },
       detail: {
-        de: 'Ich baue Agentensysteme komplett ohne Frameworks auf der grünen Wiese – jeder Code-Ordner startet leer mit einer CLAUDE.md oder AGENT.md. Deployments laufen via Docker, GitHub Actions und Google Cloud Run.',
-        en: 'I build agent systems entirely from scratch without frameworks – every code folder starts empty with a CLAUDE.md or AGENT.md. Deployments run via Docker, GitHub Actions, and Google Cloud Run.',
-        fr: 'Je conçois des systèmes d\'agents entièrement sur mesure — chaque projet démarre de zéro avec CLAUDE.md ou AGENT.md. Déploiements via Docker, GitHub Actions et Google Cloud Run.',
-        uk: 'Я створюю агентні системи повністю з нуля — кожен проєкт починається з порожньої папки та файлу CLAUDE.md або AGENT.md. Розгортання через Docker, GitHub Actions та Cloud Run.',
-        pl: 'Buduję systemy agentowe całkowicie od zera — każdy projekt startuje z pustego folderu z plikiem CLAUDE.md lub AGENT.md. Wdrożenia przez Docker, GitHub Actions i Google Cloud Run.',
+        "de": "Ich entwerfe Abläufe für KI-Assistenten, prüfe Zugriffsrechte und verbinde lokale Modelle mit Werkzeugen wie MCP und LiveKit. Für Builds und Deployments nutze ich GitHub Actions, Docker und Cloud Run.", "en": "I design assistant workflows, review permissions and integrate local models with MCP and LiveKit. I use GitHub Actions, Docker and Cloud Run for builds and deployments.", "fr": "Je conçois les flux des assistants, vérifie les accès et intègre des modèles locaux avec MCP et LiveKit. Je déploie avec GitHub Actions, Docker et Cloud Run.", "uk": "Я проєктую роботу асистентів, перевіряю дозволи та поєдную локальні моделі з MCP і LiveKit. Для розгортання використовую GitHub Actions, Docker і Cloud Run.", "pl": "Projektuję pracę asystentów, sprawdzam uprawnienia i integruję modele lokalne z MCP oraz LiveKit. Używam GitHub Actions, Dockera i Cloud Run."
       },
     },
     {
@@ -210,11 +206,11 @@ window.KK_DATA = {
         "pl": "Praca systemu wieloagentowego · Architektura i zarządzanie"
       },
       "desc": {
-        "de": "Ein Team aus 30+ spezialisierten KI-Agenten, geführt nach den Regeln eines echten IT-Betriebs.",
-        "en": "A team of 30+ specialized AI agents, managed by the rules of real IT operations.",
-        "fr": "Une équipe de plus de 30 agents IA spécialisés, pilotée selon les règles d’une véritable exploitation informatique.",
-        "uk": "Команда з понад 30 спеціалізованих ШІ-агентів, керована за правилами реальної ІТ-експлуатації.",
-        "pl": "Zespół ponad 30 wyspecjalizowanych agentów AI, zarządzany zgodnie z zasadami rzeczywistej eksploatacji IT."
+        "de": "34 spezialisierte Rollen in sieben Bereichen. Ich entscheide, welche Aufgabe ein Assistent übernimmt und was ich freigebe.",
+        "en": "34 specialist roles across seven areas. I choose which tasks to delegate and what to approve.",
+        "fr": "34 rôles spécialisés dans sept domaines. Je choisis les tâches déléguées et les actions que je valide.",
+        "uk": "34 спеціалізовані ролі в семи напрямах. Я визначаю завдання асистента й ухвалюю рішення.",
+        "pl": "34 wyspecjalizowane role w siedmiu obszarach. Wybieram zadania asystenta i zatwierdzam wyniki."
       },
       "stack": [
         "Human-in-the-Loop",
@@ -242,12 +238,12 @@ window.KK_DATA = {
       name: 'Claire V2.5 Native Audio',
       color: '#00d4aa',
       colorRgb: '0,212,170',
-      tag: '● v2.5 · öffentlich · LiveKit 2.x',
+      tag: '● Private Source · LiveKit 2.x',
       sub: {
         de: 'Voice AI Agent · Full-Duplex · Local LLM Switch',
         en: 'Voice AI Agent · Full-Duplex · Local LLM Switch',
         fr: 'Agent Vocal IA · Full-Duplex · Switch LLM Local',
-        uk: 'Голосовий AI-агент · Full-Duplex · Затримка ~200мс · Локальний LLM Switch',
+        uk: 'Голосовий AI-агент · Full-Duplex · Локальний LLM Switch',
         pl: 'Głosowy Agent AI · Full-Duplex · Przełącznik Lokalnego LLM',
       },
       desc: {
@@ -258,14 +254,8 @@ window.KK_DATA = {
         pl: 'Agent głosowy AI czasu rzeczywistego oparty na frameworku LiveKit 2.x Agents. Obsługuje Google Speech/TTS, Gemini 2.5 Flash oraz przełącznik .env na lokalne LM Studio (Qwen2.5-7B). Zawiera EmotionEngine v2, Silero VAD, pamięć RAG w Google Drive i wizualizator WebGL.',
       },
       stack: ['Python 3.13', 'LiveKit Agents 2.x', 'Gemini 2.5 Flash', 'LM Studio (Local LLM)', 'Silero VAD', 'Google Drive RAG', 'React / Vite'],
-      link: 'https://github.com/KKEEY92/claire-v2-native',
-      linkLabel: {
-        de: 'Auf GitHub ansehen →',
-        en: 'View on GitHub →',
-        fr: 'Voir sur GitHub →',
-        uk: 'Переглянути на GitHub →',
-        pl: 'Zobacz na GitHubie →',
-      },
+      link: 'https://github.com/KKEEY92/Claire-V2-Architecture',
+      linkLabel: {"de": "Architektur ansehen →", "en": "View architecture →", "fr": "Architecture →", "uk": "Архітектура →", "pl": "Architektura →"},
     },
     {
       id: 'auratone-ai',
@@ -401,7 +391,7 @@ window.KK_DATA = {
       name: 'sortiere.py',
       color: '#22c55e',
       colorRgb: '34,197,94',
-      tag: '● CLI Utility v1.0 · Open Source',
+      tag: '● CLI Utility v1.0',
       sub: {
         de: 'Universeller CLI Datei-Organizer · Python 3.12',
         en: 'Universal CLI File Organizer · Python 3.12',
@@ -426,29 +416,63 @@ window.KK_DATA = {
         pl: 'Profil GitHub →',
       },
     },
+    {
+      id: 'context-bridge-core',
+      repo: 'KKEEY92/context-bridge-core',
+      status: { type: 'released', latestTag: 'v0.1.0' },
+      name: "Context Bridge Core",
+      tag: "Open Source · Apache-2.0",
+      sub: "Signed Context · MCP",
+      desc: {"de": "Ich habe einen offenen Kern für signiertes Projektwissen entwickelt. Er prüft die Ausgangsversion eines Änderungsvorschlags.", "en": "I built an open core for signed project context. It checks the base version of proposed edits.", "fr": "Le noyau ouvert vérifie la version signée du contexte avant de valider une modification.", "uk": "Відкрите ядро перевіряє базову версію підписаного контексту перед зміною.", "pl": "Otwarty rdzeń sprawdza wersję bazową podpisanego kontekstu przed przyjęciem zmiany."},
+      color: "#00e5ff",
+      colorRgb: "0,229,255",
+      stack: ["TypeScript", "Ed25519", "SHA-256"],
+      links: [{"href": "developer-pass.html#evidence", "label": "Public Engineering Evidence →"}, {"href": "#engineering-context-bridge", "label": {"de": "Fallstudie →", "en": "Case study →", "fr": "Étude de cas →", "uk": "Приклад →", "pl": "Opis przypadku →"}}]
+    },
+    {
+      id: 'developer-pass',
+      name: "Developer Pass",
+      tag: "3.0 · Preview",
+      sub: "KKEEY · Engineering",
+      desc: {"de": "Wie lassen sich Projektfortschritte belegen? Mein Pass verbindet technische Entscheidungen mit Releases, Prüfläufen und reproduzierbaren Beispielen.", "en": "My pass connects engineering decisions with releases, test runs and reproducible examples.", "fr": "Mon pass relie décisions, versions, tests et exemples reproductibles.", "uk": "Мій паспорт пов’язує технічні рішення з релізами, тестами й прикладами.", "pl": "Mój profil łączy decyzje techniczne z wydaniami, testami i przykładami."},
+      color: "#ff7a00",
+      colorRgb: "255,122,0",
+      stack: ["Python", "Git", "JavaScript"],
+      links: [{"href": "developer-pass.html", "label": "Developer Pass →"}]
+    },
+    {
+      id: 'contextnexus',
+      name: "ContextNexus",
+      tag: "Local pilot",
+      sub: {"de": "KKI Kortex OS · Künstliche Kollektivintelligenz", "en": "KKI Kortex OS · Artificial Collective Intelligence", "fr": "KKI Kortex OS · Artificial Collective Intelligence", "uk": "KKI Kortex OS · Artificial Collective Intelligence", "pl": "KKI Kortex OS · Artificial Collective Intelligence"},
+      desc: {"de": "Wie wird aus einem Dokument eine verlässliche Projektzuordnung? Im lokalen Wissensgraphen prüfe ich Herkunft, Modellzugriff und die vorgeschlagene Beziehung einzeln.", "en": "I check provenance, model access and each proposed relationship in a local knowledge graph.", "fr": "Je vérifie séparément les sources, les accès et les liens proposés dans un graphe local.", "uk": "Я окремо перевіряю джерела, доступ моделі й зв’язки у локальному графі.", "pl": "W lokalnym grafie osobno weryfikuję źródła, dostęp modelu i powiązania."},
+      color: "#7c6af7",
+      colorRgb: "124,106,247",
+      stack: ["React", "TypeScript", "Gemma"],
+      links: [{"href": "#engineering-contextnexus", "label": {"de": "Fallstudie →", "en": "Case study →", "fr": "Étude de cas →", "uk": "Приклад →", "pl": "Opis przypadku →"}}]
+    },
+    {
+      id: 'systemzentrale',
+      name: "KKI Systemzentrale",
+      tag: "macOS",
+      sub: "Monitoring · MCP",
+      desc: {"de": "Meine Menüleisten-App verbindet Speicherdruck und Prozessdaten mit Profilen für Entwicklung, lokale KI und Musikproduktion.", "en": "My menu bar app combines memory pressure and process metrics with profiles for development, local AI and music production.", "fr": "Mon application associe la pression mémoire et les processus à des profils de développement, d’IA locale et de production musicale.", "uk": "Мій застосунок поєднує показники пам’яті та процесів із профілями розробки, локального ШІ та музики.", "pl": "Moja aplikacja łączy obciążenie pamięci i procesy z profilami programowania, lokalnej AI i muzyki."},
+      color: "#00d4aa",
+      colorRgb: "0,212,170",
+      stack: ["Swift", "macOS", "Telemetry"],
+      links: [{"href": "#engineering-systemzentrale", "label": {"de": "Fallstudie →", "en": "Case study →", "fr": "Étude de cas →", "uk": "Приклад →", "pl": "Opis przypadku →"}}]
+    },
   ],
 
   // ─── ZERTIFIZIERUNGEN ─────────────────────────────────────────────────────────────────
   certifications: [
     {
-      name: 'Microsoft KI-Grundlagen',
+      name: {"de": "Grundwissen Generative KI", "en": "Generative AI Foundations", "fr": "Fondamentaux de l’IA générative", "uk": "Основи генеративного ШІ", "pl": "Podstawy generatywnej AI"},
       color: '#0ea5e9',
       colorRgb: '14,165,233',
-      tag: '✓ Microsoft Certified',
-      sub: {
-        de: 'Zertifizierung · 2026',
-        en: 'Certification · 2026',
-        fr: 'Certification · 2026',
-        uk: 'Сертифікація · 2026',
-        pl: 'Certyfikacja · 2026',
-      },
-      desc: {
-        de: 'Offizielle Microsoft-Zertifizierung zu KI-Grundlagen — Konzepte, Einsatzbereiche und verantwortungsvoller Umgang mit generativer KI.',
-        en: 'Official Microsoft certification covering AI fundamentals — concepts, use cases, and responsible use of generative AI.',
-        fr: 'Certification Microsoft officielle sur les fondamentaux de l\'IA — concepts, cas d\'usage et IA générative responsable.',
-        uk: 'Офіційна сертифікація Microsoft щодо основ ШІ — концепції, сфери застосування та відповідальне використання генеративного ШІ.',
-        pl: 'Oficjalny certyfikat Microsoft dotyczący podstaw sztucznej inteligencji — koncepcje, zastosowania i odpowiedzialna generatywna sztuczna inteligencja.',
-      },
+      tag: {"de": "Lernpfad abgeschlossen", "en": "Learning path completed", "fr": "Parcours terminé", "uk": "Навчання завершено", "pl": "Ścieżka ukończona"},
+      sub: 'Microsoft × LinkedIn Learning',
+      desc: {"de": "4. Mai 2026 · 4 Std. 25 Min.", "en": "4 May 2026 · 4 h 25 min", "fr": "4 mai 2026 · 4 h 25 min", "uk": "4 травня 2026 · 4 год 25 хв", "pl": "4 maja 2026 · 4 godz. 25 min"},
       link: 'https://www.linkedin.com/in/kevin-kuck-it/details/certifications/',
       linkLabel: {
         de: 'Nachweis auf LinkedIn →',
@@ -478,13 +502,6 @@ window.KK_DATA = {
       pl: 'Zobacz wszystkie certyfikaty na LinkedIn →',
     },
     items: [
-      {
-        de: 'Grundwissen Generative KI · Microsoft & LinkedIn Learning Lernpfad (4 Std. 25 Min.) — Mai 2026',
-        en: 'Generative AI Foundations · Microsoft & LinkedIn Learning path (4h 25min) — May 2026',
-        fr: 'Fondamentaux de l\'IA générative · Microsoft & LinkedIn Learning (4h 25min) — Mai 2026',
-        uk: 'Основи генеративного ШІ · Microsoft & LinkedIn Learning (4 год. 25 хв.) — Трав 2026',
-        pl: 'Podstawy Generatywnej AI · Ścieżka szkoleniowa Microsoft & LinkedIn Learning (4 godz. 25 min.) — Maj 2026',
-      },
       {
         de: 'Was ist Generative KI? · LinkedIn Learning + PMI — Mai 2026',
         en: 'What Is Generative AI? · LinkedIn Learning + PMI — May 2026',
@@ -558,7 +575,7 @@ window.KK_DATA = {
         pl: 'AI, Agenci & Voice',
       },
       skills: [
-        { name: 'From-Scratch Agent Architekturen', pct: 95 },
+        { name: 'Agent Architectures · MCP', pct: 95 },
         { name: 'Gemini API / Vertex AI',           pct: 94 },
         { name: 'LiveKit 2.x Agents (Voice AI)',    pct: 92 },
         { name: 'Local LLMs (LM Studio, Qwen2.5)',  pct: 88 },
@@ -777,17 +794,17 @@ window.KK_DATA = {
     navAbout:      { de: 'Über mich',                   en: 'About',          fr: 'À propos',        uk: 'Про мене',         pl: 'O mnie' },
     navProjects:   { de: 'Projekte',                    en: 'Projects',       fr: 'Projets',         uk: 'Проєкти',          pl: 'Projekty' },
     navSkills:     { de: 'Skills',                      en: 'Skills',         fr: 'Compétences',     uk: 'Навички',          pl: 'Umiejętności' },
-    navCerts:      { de: 'Zertifikate',                 en: 'Certifications', fr: 'Certifications',  uk: 'Сертифікати',      pl: 'Certyfikaty' },
+    navCerts: {"de": "Kurse", "en": "Courses", "fr": "Formations", "uk": "Курси", "pl": "Kursy"},
     navCareer:     { de: 'Karriere',                    en: 'Career',         fr: 'Parcours',        uk: 'Кар\'єра',         pl: 'Kariera' },
     navContact:    { de: 'Kontakt',                     en: 'Contact',        fr: 'Contact',         uk: 'Контакти',         pl: 'Kontakt' },
     trioLabel:     { de: 'Differenziator',              en: 'Differentiator', fr: 'Différenciateur', uk: 'Відмінна риса',    pl: 'Wyróżnik' },
     trioTitle:     { de: 'Das seltene Dreierpaket',     en: 'The Rare Trio',  fr: 'Le Trio Unique',  uk: 'Унікальне 3-в-1',  pl: 'Unikalne Trio Kompetencji' },
     trioSub:       { de: 'Drei Domänen. Eine Person. Diese Kombination gibt es kaum.', en: 'Three domains. One person. Almost no one has this combination.', fr: 'Trois domaines. Une personne. Une combinaison rare.', uk: 'Три домени. Одна людина. Рідкісна комбінація експертизи.', pl: 'Trzy domeny. Jedna osoba. Niezwykle rzadkie połączenie.' },
     projTitle:     { de: 'Projekte & Showcase',         en: 'Projects & Showcase', fr: 'Projets & Showcase', uk: 'Проєкти & Showcase', pl: 'Projekty & Portfolio' },
-    projSub:       { de: 'Gebaut. Deployed. Evidence öffentlich, wo der Code es ist.', en: 'Built. Deployed. Public.', fr: 'Conçu. Déployé. Public.', uk: 'Створено. Розгорнуто. Публічно.', pl: 'Zbudowane. Wdrożone. Publiczne.' },
+    projSub: {"de": "Von der Architektur bis zum Release. Jedes Projekt zeigt, was sich heute prüfen lässt.", "en": "From architecture to release. Each project shows what can be checked today.", "fr": "De la conception à la publication. Chaque projet présente ses preuves disponibles.", "uk": "Від архітектури до релізу. Для кожного проєкту показано доступні докази.", "pl": "Od architektury po wydanie. Każdy projekt pokazuje dostępne dowody."},
     skillsTitle:   { de: 'Skills & Kompetenzprofil',   en: 'Skills & Expertise', fr: 'Compétences & Profil', uk: 'Навички & Профіль', pl: 'Umiejętności & Profil Ekspercki' },
     certLabel:     { de: 'Verifiziert',                 en: 'Verified',       fr: 'Vérifié',         uk: 'Перевірено',       pl: 'Zweryfikowano' },
-    certTitle:     { de: 'Zertifizierungen',            en: 'Certifications', fr: 'Certifications',  uk: 'Сертифікації',     pl: 'Certyfikaty' },
+    certTitle: {"de": "Kurse und Nachweise", "en": "Courses and credentials", "fr": "Formations et attestations", "uk": "Курси й свідоцтва", "pl": "Kursy i zaświadczenia"},
     certEmpty:     { de: 'Zertifizierungen werden aktuell ergänzt — schau bald wieder vorbei.', en: 'Certifications are being added soon — check back shortly.', fr: 'Les certifications sont en cours d\'ajout.', uk: 'Сертифікати оновлюються — завітайте незабаром.', pl: 'Certyfikaty są obecnie aktualizowane — sprawdź wkrótce.' },
     careerLabel:   { de: 'Karriere',                    en: 'Career',         fr: 'Parcours',        uk: 'Кар\'єра',         pl: 'Kariera' },
     careerTitle:   { de: 'Beruflicher Werdegang',       en: 'Career Story',   fr: 'Parcours Professionnel', uk: 'Професійний шлях', pl: 'Ścieżka Zawodowa' },

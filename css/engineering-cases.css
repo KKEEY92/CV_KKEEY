@@ -28,3 +28,9 @@
 .engineering[id],.engineering [id]{scroll-margin-top:100px}
 @media(max-width:768px){.engineering-teasers{grid-template-columns:1fr}.engineering .arch-flow{grid-template-columns:1fr 1fr}.engineering .case-top h3{font-size:30px}.engineering .case-panel{padding:24px}.engineering .case-tabs{gap:10px}}
 @media(prefers-reduced-motion:reduce){.engineering *{animation:none!important;transition:none!important}}
+
+.engineering .case-tabs button:focus-visible,.engineering a:focus-visible,.engineering summary:focus-visible{outline:2px solid var(--accent-2);outline-offset:4px}
+.engineering .engineering-entry{margin-top:24px}
+.engineering .engineering-entry a{color:var(--accent-2);font-weight:600}
+.engineering .case-top>*,.engineering .arch-flow>*,.engineering .engineering-teaser{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){.engineering .case-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.engineering .case-tabs button{font-size:13px;padding:12px 6px;overflow-wrap:anywhere}}

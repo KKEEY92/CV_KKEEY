@@ -9,11 +9,11 @@ window.KK_AGENT_OS = {
       "pl": "ARCHITEKTURA / PRACA AGENTÓW"
     },
     "subtitle": {
-      "de": "Ein Team aus 30+ spezialisierten KI-Agenten, geführt nach den Regeln eines echten IT-Betriebs.",
-      "en": "A team of 30+ specialized AI agents, managed by the rules of real IT operations.",
-      "fr": "Une équipe de plus de 30 agents IA spécialisés, pilotée selon les règles d’une véritable exploitation informatique.",
-      "uk": "Команда з понад 30 спеціалізованих ШІ-агентів, керована за правилами реальної ІТ-експлуатації.",
-      "pl": "Zespół ponad 30 wyspecjalizowanych agentów AI, zarządzany zgodnie z zasadami rzeczywistej eksploatacji IT."
+      "de": "34 spezialisierte Rollen in sieben Bereichen. Ich entscheide, welche Aufgabe ein Assistent übernimmt und was ich freigebe.",
+      "en": "34 specialist roles across seven areas. I choose which tasks to delegate and what to approve.",
+      "fr": "34 rôles spécialisés dans sept domaines. Je choisis les tâches déléguées et les actions que je valide.",
+      "uk": "34 спеціалізовані ролі в семи напрямах. Я визначаю завдання асистента й ухвалюю рішення.",
+      "pl": "34 wyspecjalizowane role w siedmiu obszarach. Wybieram zadania asystenta i zatwierdzam wyniki."
     },
     "intro": {
       "de": "Klare Zuständigkeiten. Kontrollierte Ausführung. Die letzte Entscheidung bleibt beim Menschen.",
@@ -661,6 +661,43 @@ window.KK_AGENT_OS = {
         "fr": "Accès encadré. Fusion réservée à Kevin.",
         "uk": "Обмежений доступ. Злиття виконує лише Kevin.",
         "pl": "Ograniczony dostęp. Scalenie wyłącznie przez Kevina."
+      }
+    },
+    {
+      "date": {
+        "de": "13. Dezember 2026",
+        "en": "13 December 2026",
+        "fr": "13 décembre 2026",
+        "uk": "13 грудня 2026",
+        "pl": "13 grudnia 2026"
+      },
+      "title": {
+        "de": "Context Bridge Core",
+        "en": "Context Bridge Core",
+        "fr": "Context Bridge Core",
+        "uk": "Context Bridge Core",
+        "pl": "Context Bridge Core"
+      },
+      "problem": {
+        "de": "Wie teilen mehrere Agenten Projektwissen, ohne sich gegenseitig Änderungen zu überschreiben?",
+        "en": "How can assistants share project context without overwriting each other’s changes?",
+        "fr": "Comment partager le contexte sans écraser les modifications des autres agents ?",
+        "uk": "Як обмінюватися контекстом без перезапису чужих змін?",
+        "pl": "Jak współdzielić kontekst bez nadpisywania zmian innych agentów?"
+      },
+      "action": {
+        "de": "Ich habe signierte Versionen und einen Abgleich mit dem Ausgangsstand vorgesehen. Änderungen werden als Vorschläge geprüft.",
+        "en": "I designed signed versions and base checks. Changes go through review as proposals.",
+        "fr": "J’ai prévu des versions signées et une vérification de la base. Les propositions sont examinées.",
+        "uk": "Я передбачив підписані версії та перевірку бази. Пропозиції проходять перевірку.",
+        "pl": "Zaprojektowałem podpisane wersje i kontrolę podstawy zmian. Propozycje podlegają weryfikacji."
+      },
+      "result": {
+        "de": "Der offene Kern v0.1.0 bestand 78 Tests. ContextNexus und lokale Gemma-Analysen gehören zum privaten Pilotbetrieb.",
+        "en": "The open v0.1.0 core passed 78 tests. ContextNexus and local Gemma analysis are part of the private pilot.",
+        "fr": "Le noyau ouvert v0.1.0 a réussi 78 tests. ContextNexus et Gemma restent dans le pilote privé.",
+        "uk": "Відкрите ядро v0.1.0 пройшло 78 тестів. ContextNexus і Gemma залишаються у приватному пілоті.",
+        "pl": "Otwarty rdzeń v0.1.0 przeszedł 78 testów. ContextNexus i Gemma pozostają w prywatnym pilotażu."
       }
     }
   ]
