@@ -14,7 +14,12 @@
     all: ['Alle','All','Tout','Усі','Wszystkie'],
     read: ['Artikel lesen','Read article','Lire en anglais','Читати англійською','Czytaj po angielsku'],
     method: ['Wie ich Projektarbeit zuordne','How I attribute project work','Comment je relie les contributions','Як я визначаю внесок у проєкт','Jak przypisuję pracę do projektu'],
-    source: ['Ich gleiche Entwicklungsereignisse mit Repositorys und Projektbelegen ab. Bei parallelen Sitzungen zählt jeder Zeitraum nur einmal. Die Chronik ist noch unvollständig. Hier zeige ich ausschließlich ausgewählte technische Nachweise.', 'I match development events to repositories and project evidence. Overlapping time counts once. The timeline is incomplete. This page presents selected engineering evidence.', 'Je recoupe les événements avec les dépôts et les preuves. Les périodes parallèles comptent une seule fois. La chronologie reste incomplète. Seuls des résultats choisis figurent ici.', 'Я звіряю події з репозиторіями та доказами. Перетини часу враховую один раз. Хронологія неповна. Тут наведені вибрані результати.', 'Porównuję zdarzenia z repozytoriami i dowodami. Nakładające się okresy liczę raz. Chronologia jest niepełna. Tu prezentuję wybrane wyniki.'],
+    timeline: ["Projektchronik", "Project timeline", "Chronologie", "Хронологія проєктів", "Historia projektów"],
+    review: ["Im Code von Claire V2 untersuche ich, wie der Sprachagent den Textstrom zwischen zwei Ausgabeblöcken filtert.", "I review how Claire V2 filters streaming text across chunk boundaries.", "J’examine comment Claire V2 filtre le flux de texte entre deux blocs.", "Я досліджую, як Claire V2 фільтрує потік тексту на межі блоків.", "Sprawdzam, jak Claire V2 filtruje tekst na granicy kolejnych fragmentów."],
+    pilot: ["Ein protokollierter AWS-Lambda-Test liefert fünf Stellen aus 67 gültigen Treffern. Der Abruf dauert in diesem Lauf 719 ms.", "A recorded AWS Lambda test returns five jobs from 67 valid matches. Retrieval took 719 ms in this run.", "Un test AWS Lambda renvoie cinq offres sur 67 résultats valides. La récupération a pris 719 ms lors de cet essai.", "Тест AWS Lambda повернув п’ять вакансій із 67 відповідних. Цей запит тривав 719 мс.", "Test AWS Lambda zwrócił pięć ofert z 67 pasujących wyników. Pobranie zajęło 719 ms w tej próbie."],
+    bridgeRelease: ["Mit dem ersten öffentlichen Release lassen sich Signaturen und Versionsprüfungen anhand eines reproduzierbaren Beispiels testen.", "The first public release includes a reproducible example for checking signatures and versions.", "La première version publique permet de vérifier signatures et versions avec un exemple reproductible.", "Перший публічний випуск містить відтворюваний приклад перевірки підписів і версій.", "Pierwsze publiczne wydanie zawiera powtarzalny przykład weryfikacji podpisów i wersji."],
+    attribution: ["Der lokale Abgleich berücksichtigt jetzt auch ChatGPT. Er ordnet technische Gesprächsabschnitte bestehenden Projekten zu und fasst parallele Zeitfenster zusammen.", "Local reconciliation now includes ChatGPT. It matches technical exchanges to existing projects and merges overlapping intervals.", "Le rapprochement local inclut désormais ChatGPT. Il relie les échanges techniques aux projets existants et fusionne les périodes simultanées.", "Локальне зіставлення тепер охоплює ChatGPT. Воно пов’язує технічні обговорення з проєктами й об’єднує часові інтервали, що перетинаються.", "Lokalne porównanie obejmuje teraz ChatGPT. Łączy rozmowy techniczne z projektami i scala pokrywające się przedziały czasu."],
+    source: ["Ich gleiche technische Anfragen mit Projektbelegen aus anderen Quellen ab. Ein Gespräch kann mehrere Projekte betreffen. Nur Abschnitte mit zusätzlichem Beleg fließen in die Auswertung ein. Ob eine Änderung tatsächlich läuft, prüfe ich gesondert. Gesprächsinhalte und persönliche Zeitwerte bleiben privat.", "I cross-check technical requests against project records from other sources. Conversations can cover several projects. Only corroborated sections count. I verify deployments separately. Conversations and personal activity metrics stay private.", "Je recoupe les demandes techniques avec des traces issues d’autres sources. Un échange peut concerner plusieurs projets. Seuls les passages corroborés sont retenus. Je vérifie les déploiements séparément. Les conversations et les durées restent privées.", "Я зіставляю технічні запити з іншими джерелами. Одна розмова може стосуватися кількох проєктів. Враховую лише підтверджені фрагменти. Розгортання перевіряю окремо. Розмови та дані про час залишаються приватними.", "Porównuję pytania techniczne z innymi źródłami. Jedna rozmowa może dotyczyć kilku projektów. Uwzględniam tylko potwierdzone fragmenty. Wdrożenia sprawdzam osobno. Rozmowy i dane o czasie pozostają prywatne."],
     back: ['Alle Projekte →','All projects →','Tous les projets →','Усі проєкти →','Wszystkie projekty →']
   };
   const id = key => document.getElementById(key);
@@ -52,6 +57,22 @@
   function renderPass(){
     document.querySelectorAll('[data-pass]').forEach(node=>node.textContent=l(node.dataset.pass));
     id('release-stamp').textContent=[b.release,b.license,b.date].join('  ·  ');
+    const dates = new Intl.DateTimeFormat(lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+    const timeline=[
+      ['2026-10-27','Claire','review','index.html#engineering-claire-v2'],
+      ['2026-11-23','Job-Scout','pilot','index.html#engineering-job-scout'],
+      [b.date,'Context Bridge Core · '+b.release,'bridgeRelease',b.url+'/releases/tag/'+b.release],
+      ['2026-12-14','Developer Pass 3.0','attribution','#method']
+    ];
+    id('milestones').replaceChildren(...timeline.map(([date,name,key,url])=>{
+      const row=el('li'), time=el('time',dates.format(new Date(date)),'case-index');
+      time.dateTime=date;
+      const title=link(name+' ↗',url);
+      title.className='project-link';
+      const text=el('div');text.append(title,el('p',l(key)));
+      row.append(time,text);
+      return row;
+    }));
     const metrics=id('pass-metrics');
     metrics.replaceChildren();
     for(const [caption,value] of [[l('tests'),b.tests],[l('suites'),b.suites],[l('events'),b.events],['Git commit',b.commit.slice(0,7)]]){

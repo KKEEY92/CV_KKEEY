@@ -432,7 +432,7 @@ window.KK_DATA = {
     {
       id: 'developer-pass',
       name: "Developer Pass",
-      tag: "3.0 · Preview",
+      tag: "3.0 · 2026",
       sub: "KKEEY · Engineering",
       desc: {"de": "Wie lassen sich Projektfortschritte belegen? Mein Pass verbindet technische Entscheidungen mit Releases, Prüfläufen und reproduzierbaren Beispielen.", "en": "My pass connects engineering decisions with releases, test runs and reproducible examples.", "fr": "Mon pass relie décisions, versions, tests et exemples reproductibles.", "uk": "Мій паспорт пов’язує технічні рішення з релізами, тестами й прикладами.", "pl": "Mój profil łączy decyzje techniczne z wydaniami, testami i przykładami."},
       color: "#ff7a00",
