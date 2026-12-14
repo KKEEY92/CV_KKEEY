@@ -14,6 +14,10 @@ let colorTheme = localStorage.getItem('kk_color') || 'orange';
 
 document.addEventListener('DOMContentLoaded', () => {
   applyTheme();
+  if (document.querySelector('main.legal-card')) {
+    initBg();
+    return;
+  }
   render();
   initNav();
   initTyped();
@@ -33,8 +37,6 @@ function t(obj) {
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
   document.documentElement.setAttribute('data-color-theme', colorTheme === 'orange' ? 'orange' : '');
-  localStorage.setItem('kk_dark', darkMode);
-  localStorage.setItem('kk_color', colorTheme);
   if (typeof updateBgLight === 'function') updateBgLight();
   const btn = document.getElementById('darkToggle');
   if (btn) btn.setAttribute('aria-label', darkMode ? t(D.i18n.darkBtnLight) : t(D.i18n.darkBtnDark));
@@ -81,6 +83,7 @@ function initNav() {
 
   document.getElementById('darkToggle').addEventListener('click', () => {
     darkMode = !darkMode;
+    localStorage.setItem('kk_dark', String(darkMode));
     applyTheme();
     updateBgLight();
   });
@@ -89,6 +92,7 @@ function initNav() {
   if (colorToggle) {
     colorToggle.addEventListener('click', () => {
       colorTheme = colorTheme === 'purple' ? 'orange' : 'purple';
+      localStorage.setItem('kk_color', colorTheme);
       applyTheme();
     });
   }

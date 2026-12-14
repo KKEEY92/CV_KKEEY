@@ -14,38 +14,67 @@
     .legal-card h2 { font-size:18px; font-weight:700; color:var(--accent-1); margin-top:28px; margin-bottom:10px; }
     .legal-card p { color:var(--kk-text); line-height:1.7; margin-bottom:12px; font-size:14.5px; }
     .back-btn { display:inline-flex; align-items:center; gap:8px; margin-bottom:28px; font-size:12px; font-weight:600; color:var(--accent-1); padding:8px 14px; text-decoration:none; }
+    .legal-page-wrapper { padding:clamp(20px,5vw,72px) clamp(12px,4vw,36px); }
+    .legal-card { width:100%; min-width:0; padding:clamp(18px,5vw,44px); box-sizing:border-box; overflow-wrap:anywhere; hyphens:auto; }
+    .legal-card h1 { font-size:clamp(22px,5.4vw,38px); line-height:1.2; color:var(--kk-text-bright); }
+    .legal-card h2 { font-size:clamp(18px,2.5vw,21px); color:var(--kk-text-bright); line-height:1.4; scroll-margin-top:24px; }
+    .legal-card p { font-size:16px; }
+    .legal-card a { color:var(--kk-text-bright); text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--accent-1); }
+    .legal-card a:focus-visible, .legal-card button:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+    .legal-card .back-btn { padding:6px 0; font-size:14px; }
+    .legal-card aside { border-left:3px solid var(--accent-1); padding:0 0 0 18px; margin:30px 0; }
+    .legal-card .legal-end { border-top:1px solid var(--kk-border); margin:28px 0 0; padding-top:20px; }
+    .legal-card .asof { font-size:14px; }
+    .legal-card .motion { float:right; color:var(--kk-text-bright); background:transparent; border:1px solid var(--kk-border); border-radius:50%; width:36px; height:36px; cursor:pointer; }
+    @media (max-width:380px) { .legal-card h1 { font-size:20px; } .legal-card p { font-size:15px; } }
   </style>
 </head>
 <body>
   <canvas id="kk-bg" aria-hidden="true"></canvas>
   <div class="scanlines" aria-hidden="true"></div>
   <div class="legal-page-wrapper">
-    <div class="legal-card">
+    <main class="legal-card">
+      <button type="button" class="motion" id="motionToggle" aria-label="Hintergrundanimation pausieren" aria-pressed="false">Ⅱ</button>
       <a href="index.html" class="back-btn">← Zurück zum AI-Portfolio</a>
       <h1>Datenschutzerklärung</h1>
-      <h2>1. Verantwortlicher</h2>
-      <p>Kevin Kuck<br>Marktplatz 5<br>35510 Butzbach<br>Deutschland<br>E-Mail: <a href="mailto:hello@kkeey.dev">hello@kkeey.dev</a><br>Telefon: +49 170 4130592</p>
-      <h2>2. Hosting (GitHub Pages)</h2>
-      <p>Diese Website wird bei GitHub Pages gehostet. Anbieter: GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA (für Nutzer in der EU über GitHub B.V., Niederlande).</p>
-      <p>Beim Aufruf erfasst GitHub technisch notwendige Server-Logfiles (IP-Adresse, Datum, Uhrzeit, aufgerufene Seite, User-Agent). Zweck: Betrieb und Sicherheit. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Transfer in die USA möglich (Data Privacy Framework / Standardvertragsklauseln). Details: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</p>
-      <h2>2a. CDN / Reverse Proxy (Cloudflare)</h2>
-      <p>Der Aufruf läuft über Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. Cloudflare beendet TLS, filtert Angriffe und kann dabei IP-Adresse, aufgerufene URL und Browserdaten verarbeiten. Zweck: Erreichbarkeit, TLS-Zertifikat, Schutz. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Transfer in die USA möglich (Data Privacy Framework / SCCs). Details: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a>.</p>
-      <h2>3. Kontaktformular (Web3Forms)</h2>
-      <p>Name, E-Mail und Nachricht werden zur Beantwortung der Anfrage verarbeitet. Rechtsgrundlage: Art. 6 Abs. 1 lit. b und lit. f DSGVO. Dienstleister: Web3Forms (USA). Es kann ein Transfer in die USA stattfinden. Web3Forms setzt Standardvertragsklauseln ein. Speicherdauer: längstens 12 Monate. Details: <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms Privacy Policy</a>.</p>
-      <h2>4. Direkte E-Mail</h2>
-      <p>An hello@kkeey.dev oder office@kkeey.dev analog Ziffer 3.</p>
-      <h2>5. Schriftarten</h2>
-      <p>Lokal ausgeliefert, kein Google-Fonts-CDN.</p>
-      <h2>6. Cookies und Tracking</h2>
-      <p>Keine Tracking-Cookies, kein Analytics, keine Werbung. Technisch notwendig: Ziffer 2 und 2a.</p>
-      <h2>7. Ihre Rechte</h2>
-      <p>Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch. Kontakt: <a href="mailto:hello@kkeey.dev">hello@kkeey.dev</a>.</p>
-      <p>Beschwerde: Hessischer Beauftragter für Datenschutz und Informationsfreiheit, Gustav-Stresemann-Ring 1, 65189 Wiesbaden.</p>
-      <h2>8. Pflicht zur Bereitstellung</h2>
-      <p>Keine Pflicht. Ohne Kontaktdaten keine Antwort auf Anfragen.</p>
-    </div>
+      <p class="asof">Stand 14. Dezember 2026 · kkeey.dev</p>
+      <h2>Wer für die Datenverarbeitung verantwortlich ist</h2>
+      <p>Kevin Kuck, 35510 Butzbach, Deutschland<br>
+        <a href="impressum.html#anbieter">Vollständige Postanschrift und Telefon im Impressum</a><br>
+        E-Mail: <a href="mailto:hello@kkeey.dev">hello@kkeey.dev</a>
+      </p>
+      <h2>Beim Aufruf der Website</h2>
+      <p>Sie können mein Portfolio ansehen und Dateien herunterladen, ohne ein Konto anzulegen. Ich nutze GitHub Pages für die Auslieferung. Dabei verarbeitet GitHub (GitHub B.V., Niederlande, und GitHub, Inc., USA) technische Daten wie IP-Adresse, Zeitpunkt, angeforderte URL und Browserinformationen. GitHub protokolliert die IP-Adresse zum Schutz des Dienstes.</p>
+      <p>Mein berechtigtes Interesse ist, die Website zuverlässig bereitzustellen, Fehler zu erkennen und Missbrauch abzuwehren (Art. 6 Abs. 1 Buchst. f DSGVO). Ohne die technischen Verbindungsdaten ist ein Abruf nicht möglich. GitHub richtet die Speicherdauer nach dem Betriebs- und Sicherheitsbedarf sowie gesetzlichen Pflichten aus. Weitere Informationen finden Sie in den <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">Datenschutzhinweisen von GitHub</a>.</p>
+      <h2>Einstellungen in Ihrem Browser</h2>
+      <p>Wenn Sie Sprache, Farbton, Helligkeit oder die Animationspause wählen, speichert die Website Ihre Auswahl im lokalen Speicher Ihres Browsers (Local Storage). Beim nächsten Besuch auf dieser Domain liest sie die Auswahl wieder aus. Die Werte dienen allein der von Ihnen gewählten Darstellung. Sie bleiben auf Ihrem Gerät, bis Sie sie ändern oder die Websitedaten löschen.</p>
+      <p>Für die gewünschte Funktion nutze ich § 25 Abs. 2 Nr. 2 TDDDG. Soweit personenbezogene Daten betroffen sind, ist mein berechtigtes Interesse die Bereitstellung Ihrer gewählten Ansicht (Art. 6 Abs. 1 Buchst. f DSGVO). Die Schriftarten werden lokal ausgeliefert. Ich setze auf diesen Seiten keine Werbe- oder Analyse-Tracker ein.</p>
+      <h2 id="kontakt">Kontakt per E-Mail oder Formular</h2>
+      <p>Wenn Sie mir schreiben, verarbeite ich Ihre Kontaktdaten, den Inhalt der Nachricht und die zugehörigen Versanddaten, um Ihre Anfrage zu bearbeiten. Bei einer direkten E-Mail können auch Anhänge enthalten sein. Für den Empfang meiner E-Mails nutze ich iCloud Mail von Apple Distribution International Limited, Irland. Mehr dazu in der <a href="https://www.apple.com/de/legal/privacy/de-ww/" rel="noreferrer">Datenschutzrichtlinie von Apple</a>.</p>
+      <p>Sie entscheiden selbst, ob Sie Kontakt aufnehmen. Das Formular benötigt Name, E-Mail-Adresse und Nachricht. Erst beim Absenden übermittelt Ihr Browser diese Angaben sowie technische Daten wie IP-Adresse, Zeitstempel und gegebenenfalls die Herkunftsseite an Web3Forms. Alternativ erreichen Sie mich direkt unter <a href="mailto:hello@kkeey.dev">hello@kkeey.dev</a>. Dann wird Web3Forms nicht eingeschaltet.</p>
+      <p>Web3Creative (Indien) betreibt Web3Forms und verarbeitet die Angaben in meinem Auftrag zur Übermittlung und zum Schutz vor Spam. Der Anbieter nutzt unter anderem AWS, Cloudflare und Hetzner für den technischen Betrieb. Zur Spamprüfung können CleanTalk und Akismet (Automattic) IP- und E-Mail-Adressen erhalten. Bitte übermitteln Sie keine sensiblen Daten über das Formular.</p>
+      <p>Bei Anfragen zu einem Vertrag mit Ihnen oder vorvertraglichen Maßnahmen auf Ihren Wunsch gilt Art. 6 Abs. 1 Buchst. b DSGVO. Sonstige Anfragen bearbeite ich nach Art. 6 Abs. 1 Buchst. f DSGVO. Mein berechtigtes Interesse liegt im beruflichen Austausch, in der Beantwortung Ihrer Nachricht und im Schutz vor Missbrauch.</p>
+      <h2>Wie lange Nachrichten gespeichert werden</h2>
+      <p>Ich bewahre die Korrespondenz auf, solange sie für die Bearbeitung Ihrer Anfrage und mögliche Rückfragen erforderlich ist. Danach lösche ich sie, soweit keine gesetzlichen Aufbewahrungspflichten (Art. 6 Abs. 1 Buchst. c DSGVO) oder die Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen (Art. 6 Abs. 1 Buchst. f DSGVO) eine weitere Speicherung erfordern.</p>
+      <p>Web3Forms speichert Formulareingaben laut <a href="https://web3forms.com/privacy" rel="noreferrer">Datenschutzhinweisen des Anbieters</a> für höchstens drei Jahre ab Eingang. Je nach Tarif oder bei vorzeitiger Löschung kann die Frist kürzer sein.</p>
+      <h2>Datenübermittlung außerhalb des Europäischen Wirtschaftsraums</h2>
+      <p>Bei den genannten Diensten können Daten insbesondere in den USA und beim Formular auch in Indien verarbeitet werden. Für erfasste Übermittlungen an zertifizierte US-Unternehmen gilt der Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO). Soweit kein Angemessenheitsbeschluss gilt, sehen die Anbieter insbesondere EU-Standardvertragsklauseln vor (Art. 46 Abs. 2 Buchst. c DSGVO).</p>
+      <p>Die Garantien für das Formular erläutert der <a href="https://web3forms.com/dpa" rel="noreferrer">Auftragsverarbeitungsvertrag von Web3Forms</a>. Informationen zu den jeweiligen Garantien und eine Kopie können Sie über meine oben genannte E-Mail-Adresse anfordern.</p>
+      <h2>Externe Links</h2>
+      <p>Links zu meinen Profilen und Projekten führen auf andere Websites. Wenn Sie einen solchen Link öffnen, verarbeitet der jeweilige Anbieter die Verbindungsdaten nach seinen eigenen Datenschutzbestimmungen.</p>
+      <h2>Ihre Rechte</h2>
+      <p>Unter den gesetzlichen Voraussetzungen können Sie Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen (Art. 15 bis 20 DSGVO). Ich treffe keine automatisierten Entscheidungen im Sinne von Art. 22 DSGVO.</p>
+      <aside aria-labelledby="widerspruch">
+        <h2 id="widerspruch">Ihr Widerspruchsrecht</h2>
+        <p>Wenn ich Daten aufgrund berechtigter Interessen verarbeite, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 Abs. 1 DSGVO). Schreiben Sie dazu beispielsweise an <a href="mailto:hello@kkeey.dev">hello@kkeey.dev</a>.</p>
+        <p>Ich verarbeite die betroffenen Daten dann nur weiter, wenn ich zwingende schutzwürdige Gründe nachweisen kann, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder wenn die Verarbeitung der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen dient.</p>
+      </aside>
+      <p>Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere an Ihrem Aufenthaltsort, Ihrem Arbeitsplatz oder am Ort des mutmaßlichen Verstoßes (Art. 77 DSGVO). In Hessen können Sie Ihre <a href="https://datenschutz.hessen.de/service/beschwerde-uebermitteln" rel="noreferrer">Beschwerde beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit einreichen</a>.</p>
+      <p class="legal-end"><a href="impressum.html">Impressum</a></p>
+    </main>
   </div>
   <script src="js/data.js?v=20261024-fix" defer></script>
-  <script src="js/main.js?v=20261024-fix" defer></script>
+  <script src="js/motion.js?v=20261027-rc1" defer></script>
+  <script src="js/main.js?v=20261214-privacy" defer></script>
 </body>
 </html>

@@ -14,33 +14,46 @@
     .legal-card h2 { font-size:18px; font-weight:700; color:var(--accent-1); margin-top:28px; margin-bottom:10px; }
     .legal-card p { color:var(--kk-text); line-height:1.7; margin-bottom:12px; font-size:14.5px; }
     .back-btn { display:inline-flex; align-items:center; gap:8px; margin-bottom:28px; font-size:12px; font-weight:600; color:var(--accent-1); padding:8px 14px; text-decoration:none; }
+    .legal-page-wrapper { padding:clamp(20px,5vw,72px) clamp(12px,4vw,36px); }
+    .legal-card { width:100%; min-width:0; padding:clamp(18px,5vw,44px); box-sizing:border-box; overflow-wrap:anywhere; hyphens:auto; }
+    .legal-card h1 { font-size:clamp(22px,5.4vw,38px); line-height:1.2; color:var(--kk-text-bright); }
+    .legal-card h2 { font-size:clamp(18px,2.5vw,21px); color:var(--kk-text-bright); line-height:1.4; scroll-margin-top:24px; }
+    .legal-card p { font-size:16px; }
+    .legal-card a { color:var(--kk-text-bright); text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--accent-1); }
+    .legal-card a:focus-visible, .legal-card button:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+    .legal-card .back-btn { padding:6px 0; font-size:14px; }
+    .legal-card aside { border-left:3px solid var(--accent-1); padding:0 0 0 18px; margin:30px 0; }
+    .legal-card .legal-end { border-top:1px solid var(--kk-border); margin:28px 0 0; padding-top:20px; }
+    .legal-card .asof { font-size:14px; }
+    .legal-card .motion { float:right; color:var(--kk-text-bright); background:transparent; border:1px solid var(--kk-border); border-radius:50%; width:36px; height:36px; cursor:pointer; }
+    @media (max-width:380px) { .legal-card h1 { font-size:20px; } .legal-card p { font-size:15px; } }
   </style>
 </head>
 <body>
   <canvas id="kk-bg" aria-hidden="true"></canvas>
   <div class="scanlines" aria-hidden="true"></div>
   <div class="legal-page-wrapper">
-    <div class="legal-card">
+    <main class="legal-card">
+      <button type="button" class="motion" id="motionToggle" aria-label="Hintergrundanimation pausieren" aria-pressed="false">Ⅱ</button>
       <a href="index.html" class="back-btn">← Zurück zum AI-Portfolio</a>
       <h1>Impressum</h1>
-      <h2>Angaben gemäß § 5 DDG</h2>
+      <h2 id="anbieter">Angaben gemäß § 5 DDG und § 18 Abs. 1 MStV</h2>
       <p>Kevin Kuck<br>Marktplatz 5<br>35510 Butzbach<br>Deutschland</p>
-      <p>Tätigkeit: Darstellung beruflicher Leistungen in IT-Systemen, Automatisierung und KI sowie Anbahnung von Projekten und Beschäftigungen. Einzelperson, keine Kapitalgesellschaft.</p>
       <h2>Kontakt</h2>
       <p>Telefon: +49 170 4130592<br>E-Mail: <a href="mailto:hello@kkeey.dev">hello@kkeey.dev</a><br>E-Mail (Office / Behörden): <a href="mailto:office@kkeey.dev">office@kkeey.dev</a></p>
-      <h2>Umsatzsteuer</h2>
-      <p>Es besteht derzeit keine Umsatzsteuer-Identifikationsnummer. Eine selbstständige Tätigkeit wird vorbereitet; Steuernummer und ggf. USt-IdNr. werden nach steuerlicher Erfassung hier ergänzt.</p>
-      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-      <p>Kevin Kuck<br>Marktplatz 5<br>35510 Butzbach</p>
-      <h2>Haftung für Inhalte</h2>
-      <p>Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.</p>
-      <h2>Haftung für Links</h2>
-      <p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.</p>
-      <h2>Urheberrecht</h2>
-      <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
-    </div>
+      <h2>Über dieses Portfolio</h2>
+      <p>Ich bin Kevin Kuck. Auf kkeey.dev stelle ich meinen beruflichen Werdegang und meine Arbeit in den Bereichen IT-Systeme, Automatisierung und künstliche Intelligenz vor. Das Portfolio dient der Dokumentation meiner Projekte und dem Austausch über berufliche Möglichkeiten.</p>
+      <h2>Redaktionelle Verantwortung</h2>
+      <p>Für journalistisch-redaktionelle Inhalte im Sinne von § 18 Abs. 2 MStV ist Kevin Kuck unter der <a href="#anbieter">oben genannten Anschrift</a> verantwortlich.</p>
+      <h2>Urheberrecht und Lizenzen</h2>
+      <p>Meine Texte, Grafiken und Software unterliegen dem Urheberrecht, soweit sie rechtlich geschützt sind. Für Open-Source-Projekte gelten die im jeweiligen Repository ausgewiesenen Lizenzen. Rechte Dritter und gesetzlich erlaubte Nutzungen bleiben unberührt.</p>
+      <h2>Hinweise zu Inhalten und Links</h2>
+      <p>Falls Ihnen ein Fehler oder eine mögliche Rechtsverletzung auffällt, schreiben Sie mir bitte an <a href="mailto:hello@kkeey.dev">hello@kkeey.dev</a>. Die genaue Seitenadresse hilft mir, den Hinweis zu prüfen und erforderliche Änderungen vorzunehmen.</p>
+      <p class="legal-end"><a href="datenschutz.html">Datenschutzerklärung</a></p>
+    </main>
   </div>
   <script src="js/data.js?v=20261024-fix" defer></script>
-  <script src="js/main.js?v=20261024-fix" defer></script>
+  <script src="js/motion.js?v=20261027-rc1" defer></script>
+  <script src="js/main.js?v=20261214-privacy" defer></script>
 </body>
 </html>
