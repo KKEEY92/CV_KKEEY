@@ -468,6 +468,39 @@ window.KK_DATA = {
   // ─── ZERTIFIZIERUNGEN ─────────────────────────────────────────────────────────────────
   certifications: [
     {
+      name: 'First Steps in AI for Developers',
+      color: '#0ea5e9',
+      colorRgb: '14,165,233',
+      tag: {de: 'Kurs abgeschlossen', en: 'Course completed', fr: 'Formation terminée', uk: 'Курс завершено', pl: 'Kurs ukończony'},
+      sub: 'Santander Open Academy',
+      desc: {de: '5. Dezember 2026 · 4 Module', en: '5 December 2026 · 4 modules', fr: '5 décembre 2026 · 4 modules', uk: '5 грудня 2026 · 4 модулі', pl: '5 grudnia 2026 · 4 moduły'},
+      link: 'https://www.linkedin.com/in/kevin-kuck-it/details/certifications/',
+    },
+    {
+      name: 'Master AI with Gemini',
+      color: '#0ea5e9',
+      colorRgb: '14,165,233',
+      tag: {de: 'Kurs abgeschlossen', en: 'Course completed', fr: 'Formation terminée', uk: 'Курс завершено', pl: 'Kurs ukończony'},
+      sub: 'Santander Open Academy',
+      desc: {
+        de: '3. Dezember 2026 · 2 Std. · Inhalte von Google Gemini',
+        en: '3 December 2026 · 2 h · Content by Google Gemini',
+        fr: '3 décembre 2026 · 2 h · Contenu fourni par Google Gemini',
+        uk: '3 грудня 2026 · 2 год · Матеріали від Google Gemini',
+        pl: '3 grudnia 2026 · 2 godz. · Materiały od Google Gemini',
+      },
+      link: 'https://www.linkedin.com/in/kevin-kuck-it/details/certifications/',
+    },
+    {
+      name: 'Smart Decisions with Data and AI: How Data-Driven Companies Think',
+      color: '#0ea5e9',
+      colorRgb: '14,165,233',
+      tag: {de: 'Kurs abgeschlossen', en: 'Course completed', fr: 'Formation terminée', uk: 'Курс завершено', pl: 'Kurs ukończony'},
+      sub: 'Santander Open Academy',
+      desc: {de: '3. Dezember 2026 · 2 Module', en: '3 December 2026 · 2 modules', fr: '3 décembre 2026 · 2 modules', uk: '3 грудня 2026 · 2 модулі', pl: '3 grudnia 2026 · 2 moduły'},
+      link: 'https://www.linkedin.com/in/kevin-kuck-it/details/certifications/',
+    },
+    {
       name: {"de": "Grundwissen Generative KI", "en": "Generative AI Foundations", "fr": "Fondamentaux de l’IA générative", "uk": "Основи генеративного ШІ", "pl": "Podstawy generatywnej AI"},
       color: '#0ea5e9',
       colorRgb: '14,165,233',
@@ -804,7 +837,7 @@ window.KK_DATA = {
     projTitle:     { de: 'Projekte & Showcase',         en: 'Projects & Showcase', fr: 'Projets & Showcase', uk: 'Проєкти & Showcase', pl: 'Projekty & Portfolio' },
     projSub: {"de": "Von der Architektur bis zum Release. Jedes Projekt zeigt, was sich heute prüfen lässt.", "en": "From architecture to release. Each project shows what can be checked today.", "fr": "De la conception à la publication. Chaque projet présente ses preuves disponibles.", "uk": "Від архітектури до релізу. Для кожного проєкту показано доступні докази.", "pl": "Od architektury po wydanie. Każdy projekt pokazuje dostępne dowody."},
     skillsTitle:   { de: 'Skills & Kompetenzprofil',   en: 'Skills & Expertise', fr: 'Compétences & Profil', uk: 'Навички & Профіль', pl: 'Umiejętności & Profil Ekspercki' },
-    certLabel:     { de: 'Verifiziert',                 en: 'Verified',       fr: 'Vérifié',         uk: 'Перевірено',       pl: 'Zweryfikowano' },
+    certLabel: {de: 'Auswahl', en: 'Selected courses', fr: 'Sélection', uk: 'Вибрані курси', pl: 'Wybrane kursy'},
     certTitle: {"de": "Kurse und Nachweise", "en": "Courses and credentials", "fr": "Formations et attestations", "uk": "Курси й свідоцтва", "pl": "Kursy i zaświadczenia"},
     certEmpty: {"de": "Kursnachweise folgen.", "en": "Course records will be added soon.", "fr": "Les attestations de cours seront ajoutées prochainement.", "uk": "Незабаром тут з’являться підтвердження курсів.", "pl": "Wkrótce dodam potwierdzenia ukończenia kursów."},
     careerLabel:   { de: 'Karriere',                    en: 'Career',         fr: 'Parcours',        uk: 'Кар\'єра',         pl: 'Kariera' },

@@ -5,7 +5,7 @@
 
   [![Portfolio](https://img.shields.io/badge/🌐_Live_Portfolio-kkeey.dev-FF7A00?style=for-the-badge)](https://kkeey.dev/)
   [![IT Portfolio](https://img.shields.io/badge/🖥️_IT_Portfolio-CV__IT__KKEEY-00E5FF?style=for-the-badge)](https://it.kkeey.dev/)
-  [![Bewerbungsmappe](https://img.shields.io/badge/📄_Bewerbungsmappe_(PDF)-Download-FF7A00?style=for-the-badge)](https://kkeey.dev/assets/Kevin_Kuck_Bewerbungsmappe_AI_2026.pdf?v=20261217)
+  [![Bewerbungsmappe](https://img.shields.io/badge/📄_Bewerbungsmappe_(PDF)-Download-FF7A00?style=for-the-badge)](https://kkeey.dev/assets/Kevin_Kuck_Bewerbungsmappe_AI_2026.pdf?v=20261217c)
   [![LinkedIn](https://img.shields.io/badge/LinkedIn-kevin--kuck--it-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/kevin-kuck-it/)
   [![Vollzeit ab sofort](https://img.shields.io/badge/Status-Vollzeit_ab_sofort-00C853?style=for-the-badge)](https://kkeey.dev/#contact)
 </div>
