@@ -294,13 +294,6 @@ window.KK_AGENT_OS = {
       "fr": "Confidentialité",
       "uk": "Політика конфіденційності",
       "pl": "Polityka prywatności"
-    },
-    "conditions": {
-      "de": "AGB",
-      "en": "Terms",
-      "fr": "Conditions générales",
-      "uk": "Умови",
-      "pl": "Regulamin"
     }
   },
   "departments": [

@@ -1,29 +1,32 @@
 <div align="center">
   <img src="https://kkeey.dev/assets/avatar.jpg" alt="Kevin Kuck" width="120" style="border-radius:50%">
   <h1>Kevin Kuck</h1>
-  <p><strong>IT-Administrator · Systems Engineer · AI · Automation · Voice AI · Local-First Architecture</strong></p>
+  <p><strong>IT Support · Systems Administration · IAM · Automation · Voice AI · Local-First Architecture</strong></p>
 
   [![Portfolio](https://img.shields.io/badge/🌐_Live_Portfolio-kkeey.dev-FF7A00?style=for-the-badge)](https://kkeey.dev/)
   [![IT Portfolio](https://img.shields.io/badge/🖥️_IT_Portfolio-CV__IT__KKEEY-00E5FF?style=for-the-badge)](https://it.kkeey.dev/)
-  [![Bewerbungsmappe](https://img.shields.io/badge/📄_Bewerbungsmappe_AI_(PDF)-Download-FF7A00?style=for-the-badge)](https://kkeey.dev/assets/Kevin_Kuck_Bewerbungsmappe_AI_2026.pdf)
-  [![Master CV](https://img.shields.io/badge/📄_Master_CV_(PDF)-Download-00E5FF?style=for-the-badge)](https://kkeey.dev/assets/Kevin_Kuck_Master_CV_2026.pdf)
+  [![Bewerbungsmappe](https://img.shields.io/badge/📄_Bewerbungsmappe_(PDF)-Download-FF7A00?style=for-the-badge)](https://kkeey.dev/assets/Kevin_Kuck_Bewerbungsmappe_AI_2026.pdf?v=20261217)
   [![LinkedIn](https://img.shields.io/badge/LinkedIn-kevin--kuck--it-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/kevin-kuck-it/)
-  [![Verfügbar](https://img.shields.io/badge/Status-Verfügbar_·_Remote_%2F_DACH-00C853?style=for-the-badge)]()
+  [![Vollzeit ab sofort](https://img.shields.io/badge/Status-Vollzeit_ab_sofort-00C853?style=for-the-badge)](https://kkeey.dev/#contact)
 </div>
 
 ---
 
 ## 🇩🇪 Über dieses Profil
 
-Dieses Repository beherbergt das offizielle interaktive Web-Portfolio von **Kevin Kuck** — IT-Administrator · Systems Engineer · AI mit **15 Jahren operativer Praxiserfahrung** an der Schnittstelle zwischen Enterprise-IT (Active Directory, IAM, KRITIS) und modernster KI-Entwicklung (Voice AI Agents, RAG, LiveKit, Python).
+Über 14 Jahre war ich bei **BAUHAUS** tätig, zunächst in Ausbildung und Verkauf, später in der Warenwirtschaft und der IT-Betreuung vor Ort. Von Dezember 2025 bis Mai 2026 arbeitete ich bei den **Johanniter Bundes-IT Services** als Junior IT-Support Agent im internen Helpdesk und übernahm Aufgaben der IT-Systemadministration.
 
-Verfügbar ab sofort — Remote & Hybrid.
+In meinen eigenen Projekten beschäftige ich mich mit KI-Assistenten, Automatisierung und lokaler Audioverarbeitung. In [ContextNexus](https://github.com/KKEEY92/context-nexus-core) organisiere ich Projektwissen. [Context Bridge](https://github.com/KKEEY92/context-bridge-core) stellt ausgewählte Inhalte als signierte, versionierte Pakete bereit.
+
+Ich suche ab sofort eine langfristige Vollzeitstelle in der internen IT, bevorzugt hybrid oder remote.
 
 ## 🇬🇧 About This Portfolio
 
-Official interactive portfolio of **Kevin Kuck** — IT-Administrator · Systems Engineer · AI with 15 years of operational experience bridging enterprise IT foundations (Active Directory, IAM, KRITIS) and state-of-the-art AI systems engineering (Voice AI, LiveKit, RAG, Local-First Architecture).
+I spent more than 14 years at **BAUHAUS**, starting with a retail apprenticeship and sales, then moving into inventory management and on-site IT support. From December 2025 to May 2026, I worked as a Junior IT Support Agent on the internal help desk at **Johanniter Bundes-IT Services**, with responsibilities in systems administration.
 
-Available now — Remote & Hybrid.
+My personal projects explore AI assistants, automation and local audio processing. I use [ContextNexus](https://github.com/KKEEY92/context-nexus-core) to organise project knowledge and [Context Bridge](https://github.com/KKEEY92/context-bridge-core) to share selected information in signed, versioned packages.
+
+I’m available immediately for a permanent, full-time role in an in-house IT team, preferably hybrid or remote.
 
 ---
 
@@ -40,12 +43,12 @@ Available now — Remote & Hybrid.
 ![Docker](https://img.shields.io/badge/Docker-Cloud_Run-2496ED?style=flat-square&logo=docker&logoColor=white)
 
 ### Enterprise IT & Infrastructure
-![Active Directory](https://img.shields.io/badge/Active_Directory-Entra_ID-0078D4?style=flat-square&logo=microsoft&logoColor=white)
+![Active Directory](https://img.shields.io/badge/Active_Directory-Administration-0078D4?style=flat-square&logo=microsoft&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/PowerShell-Automation-5391FE?style=flat-square&logo=powershell&logoColor=white)
-![Windows Server](https://img.shields.io/badge/Windows_Server-KRITIS-0078D4?style=flat-square&logo=windows&logoColor=white)
+![Windows 11](https://img.shields.io/badge/Windows_11-Deployment-0078D4?style=flat-square&logo=windows&logoColor=white)
 ![IAM](https://img.shields.io/badge/IAM-Identity_Lifecycle-00897B?style=flat-square)
-![ITIL](https://img.shields.io/badge/ITIL-4-6D4C41?style=flat-square)
-![MDM](https://img.shields.io/badge/MDM-Deskcenter-455A64?style=flat-square)
+![ITIL](https://img.shields.io/badge/ITIL-Incident_Management-6D4C41?style=flat-square)
+![DeskCenter](https://img.shields.io/badge/DeskCenter-Software_Deployment-455A64?style=flat-square)
 
 ### Native & Web Development
 ![Rust](https://img.shields.io/badge/Rust-Tauri_2.0-E57324?style=flat-square&logo=rust&logoColor=white)
@@ -56,27 +59,29 @@ Available now — Remote & Hybrid.
 
 ---
 
-## 🚀 Flagship Projects
+## 🚀 Persönliche Praxisprojekte / Personal projects
 
-### 🌌 Claire V2.5 — Enterprise Voice AI Agent
-> Autonomes, emotionales Voice-AI-System mit ~200ms Latenz über WebRTC.
+### 🌌 Claire V2.5 — Voice Agent
+> Funktionsfähiger Prototyp eines Sprachassistenten mit zwei getrennten Varianten für Sprachdialoge.
 
-- **Stack:** Python 3.12+ · LiveKit 2.x · Gemini 2.5 Flash · Silero VAD · FastAPI · Google STT/TTS Chirp3-HD
-- **Features:** Hybride Cloud/Local-Inferenz · Drive & Obsidian RAG · EmotionEngine · Multi-Modal
-- **Repo:** [claire-v2-native](https://github.com/KKEEY92/claire-v2-native)
+- **Stack** · Python · LiveKit Agents 2.x · Gemini Native Audio
+- **Sprachverarbeitung** · Gemini Native Audio verarbeitet Sprache direkt. In der LiveKit-Variante kann ich optional ein lokales Sprachmodell über LM Studio einbinden.
+- **Architektur** · [Claire-V2-Architecture](https://github.com/KKEEY92/Claire-V2-Architecture)
 
-### 🎚️ AuraTone AI v2.0 — Native Audio Processing Engine
-> Lokale macOS-Workstation für KI-gestützte Musik-Analyse & Metadaten-Management.
+### 🎚️ AuraTone AI Desktop — Audio Processing
+> macOS-Prototyp zur lokalen Analyse von Musik und zum Mastering.
 
-- **Stack:** Rust · Tauri 2.0 · SQLite Triade · Apple Metal GPU · Python DSP (librosa/ffmpeg) · Gemini 1.5 Pro
-- **Features:** 120Hz Waveform-Visualisierung · Privacy-first (100% lokal) · Hermetische DSP-Sidecars
-- **Repo:** [AuraTone-Architecture](https://github.com/KKEEY92/AuraTone-Architecture) *(Architecture Showcase)*
+- **Stack** · Tauri 2 · Rust · React · lokale Node.js-API · Python
+- **Funktionen** · Analyse von Tonart und Tempo, Darstellung der Wellenform und Werkzeuge für das Mastering.
+- **Architektur** · [AuraTone-Architecture](https://github.com/KKEEY92/AuraTone-Architecture)
 
-### 🏢 Johanniter KRITIS IAM — Enterprise Identity Management
-> Administration von 90.000+ Benutzer-Identitäten & AD-Objekten in KRITIS-Infrastruktur für die gesamte Organisation.
+## 🏢 Berufspraxis / Professional experience
 
-- **Stack:** Active Directory · Microsoft Entra ID · PowerShell · LAPS · Deskcenter MDM · Exchange Admin
-- **Scope:** Windows 11 Bundesrollout · OUs & Berechtigungsgruppen · Automatisierte Audit-Workflows
+### Johanniter Bundes-IT Services · Dezember 2025 – Mai 2026
+> Im internen Helpdesk verwaltete ich Konten und Berechtigungen in einer bundesweiten Active-Directory-Umgebung mit rund 90.000 Objekten. Laut Arbeitszeugnis war ich in einem KRITIS-relevanten Umfeld tätig.
+
+- **Administration** · Ich verwaltete AD-Gruppen, Gruppenrichtlinien, Exchange-Postfächer und Verteiler und vergab Zugriffsrechte nach Freigabe.
+- **Arbeitsplätze** · Ich koordinierte Windows-11-Migrationen mit den Landesverbänden und setzte sie mit DeskCenter um. Citrix-Störungen analysierte ich mit Citrix Director und dokumentierte Lösungen in OmniTracker.
 
 ---
 
@@ -86,7 +91,7 @@ Available now — Remote & Hybrid.
 graph TD
     subgraph Client["🖥️ Client Browser"]
         UI["KKI Liquid Glass UI\n(Neon Orange / Cyan)"]
-        LANG["DE ⇄ EN Language FSM"]
+        LANG["Website languages · DE / EN / FR / UK / PL"]
         THEME["Dark / Light / Accent Theme"]
     end
 
@@ -156,30 +161,30 @@ python3 scripts/sync_projects.py
 
 ---
 
-## 📜 Zertifizierungen / Certifications
+## 📜 Weiterbildung und Kursnachweise / Courses and training
 
-| Zertifikat | Aussteller | Jahr |
+| Kurs oder Lernreihe | Plattform | Zeitraum |
 |---|---|---|
-| Cisco Certified Support Technician IT Support | Pearson / Coursera | 2026 |
-| Microsoft Generative AI Fundamentals (PMI®) | Microsoft | 2026 |
-| ITIL 4 vs. ITIL 2011 | — | 2026 |
-| Microsoft 365 Fundamentals MS-900 (I + II) | Microsoft | 2026 |
-| Microsoft 365 Admin — Benutzersupport | Microsoft | 2026 |
-| Windows 11 Troubleshooting IT Support | — | 2026 |
+| [Cisco CCST IT Support (100-140) – Prüfungsvorbereitung von Pearson, 10 Kurse](https://www.coursera.org/verify/specialization/BYRFH6PPKM96) | Coursera · BYRFH6PPKM96 | 02/2026 |
+| Grundwissen Generative KI, bereitgestellt von Microsoft | LinkedIn Learning | 2026 |
+| ITIL® im Vergleich – ITIL® 4 und ITIL® 2011 | LinkedIn Learning | 02/2026 |
+| Microsoft 365 Fundamentals – Cloudkonzepte und Microsoft 365-Apps und -Dienste (MS-900, Teile 1 und 2) | LinkedIn Learning | 12/2025 – 02/2026 |
+| Microsoft 365 für Administrator:innen – Benutzersupport | LinkedIn Learning | 12/2025 |
+| Windows 11 – Troubleshooting im IT-Support, Hardware-Komponenten und Benutzerkonten sowie Software und Ressourcen | LinkedIn Learning | 02/2026 |
+| Microsoft Entra ID Grundkurs | LinkedIn Learning | 02/2026 |
+| Azure-Grundlagen – Cloud-Konzepte (AZ-900, Teil 1) | LinkedIn Learning | 02/2026 |
+| Active Directory-Verwaltung automatisieren mit der PowerShell | LinkedIn Learning | 05/2026 |
 
 ---
 
-## 💼 Freelance & Contact
+## 💼 Kontakt / Contact
 
-**Kevin Kuck** — *IT-Administrator · Systems Engineer · AI Agent Architekt*  
-📍 Butzbach, DE · Remote verfügbar · DACH-Raum  
-💶 Stundensatz: ab **70 EUR/h** · verhandelbar
+**Kevin Kuck** · Butzbach, Hessen
 
 | Kanal | Link |
 |---|---|
 | 🌐 AI Portfolio | [kkeey.dev](https://kkeey.dev/) |
 | 🖥️ IT Portfolio | [it.kkeey.dev](https://it.kkeey.dev/) |
-| 🗂️ Freelancermap | [freelancermap.de/profil/kevin-kuck](https://www.freelancermap.de/profil/kevin-kuck) |
 | 👔 LinkedIn | [linkedin.com/in/kevin-kuck-it](https://www.linkedin.com/in/kevin-kuck-it/) |
 | 🦊 GitLab | [gitlab.com/KKEEY92](https://gitlab.com/KKEEY92) |
 

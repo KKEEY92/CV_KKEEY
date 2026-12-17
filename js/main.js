@@ -299,7 +299,7 @@ function renderProjects() {
   c.innerHTML = D.projects.map(p => {
     const rgb = p.colorRgb;
     const col = p.color;
-    const tagText = p.tag || statusTagText(p.status);
+    const tagText = t(p.tag) || statusTagText(p.status);
     const tag = p.status?.latestTag;
     const tagLink = p.id === 'context-bridge-core' && /^v?\d+\.\d+(?:\.\d+)?$/.test(tag)
       ? '<a class="project-link" href="https://github.com/KKEEY92/context-bridge-core/tree/'+tag+'">Git · '+tag+' ↗</a>' : '';
@@ -318,7 +318,7 @@ function renderProjects() {
     <div data-project-id="${p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}" class="glass-card project-card reveal" style="background:linear-gradient(135deg,rgba(${rgb},0.04) 0%,var(--kk-card));box-shadow:inset 0 1px 0 var(--kk-inset),0 8px 32px var(--kk-shadow)">
       <div>
         <div class="project-header">
-          <h3 class="project-name">${p.name}</h3>
+          <h3 class="project-name">${t(p.displayName || p.name)}</h3>
           <span class="project-tag" style="border:1px solid rgba(${rgb},0.45);color:${col};background:rgba(${rgb},0.07)">${tagText}</span>
         </div>
         <p class="project-sub">${t(p.sub)}</p>
@@ -409,7 +409,7 @@ function renderTimeline() {
         <p class="timeline-company" style="color:${col}">${company}</p>
         <p class="timeline-desc">${t(tl.desc)}</p>
         <div class="timeline-tags">
-          ${tl.tags.map(tag => `<span style="background:${tagBg};border:${tagBorder};color:${tagColor}">${tag}</span>`).join('')}
+          ${tl.tags.map(tag => `<span style="background:${tagBg};border:${tagBorder};color:${tagColor}">${t(tag)}</span>`).join('')}
         </div>
       </div>
     </div>`;
